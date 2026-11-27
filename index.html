@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOTBALANCE — Кейсы, карты, броня, апгрейд, фармилка и бои</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cases.css" />
+  <script src="bg-matrix.js" defer></script>
+  <script src="cases-config.js" defer></script>
+  <script src="case-spinner.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="symbol-bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-star">✦</span>
+        <span>LOOTBALANCE</span>
+      </div>
+
+      <nav class="top-nav">
+        <button type="button" class="nav-tab is-active" data-page="cases">Кейсы</button>
+        <button type="button" class="nav-tab" data-page="inventory">Инвентарь</button>
+        <button type="button" class="nav-tab" data-page="upgrade">Апгрейд</button>
+        <button type="button" class="nav-tab" data-page="farm">Фармилка</button>
+        <button type="button" class="nav-tab" data-page="battle">Бои</button>
+      </nav>
+
+      <div class="hud-controls">
+        <span id="auth-user-email" class="auth-badge">Гость</span>
+        <button type="button" id="open-auth-btn" class="secondary-btn">Войти / Регистрация</button>
+        <button type="button" id="logout-btn" class="secondary-btn" style="display: none;">Выйти</button>
+      </div>
+    </header>
+
+    <main class="main-panel">
+      <div class="panel-header">
+        <div>
+          <div class="eyebrow">СИМВОЛЬНАЯ АРЕНА</div>
+          <h1 id="page-title">Кейсы карт и брони</h1>
+          <p id="page-subtitle" class="subtitle">Каждый кейс стоит 100 золота. Во время прокрутки видна только редкость.</p>
+        </div>
+
+        <div class="balance-card">
+          <span class="balance-card__label">ТВОЙ БАЛАНС</span>
+          <div class="balance-card__value" id="gold-value">500</div>
+          <span class="balance-card__unit">золота</span>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner" style="display: none;"></div>
+
+      <!-- СТРАНИЦА 1: КЕЙСЫ -->
+      <section id="page-cases" class="page-view is-active">
+        <div id="cases-list" class="cases-grid"></div>
+      </section>
+
+      <!-- СТРАНИЦА 2: ИНВЕНТАРЬ -->
+      <section id="page-inventory" class="page-view">
+        <div class="section-head">
+          <h2>Мои карты и броня (<span id="inventory-count">0</span>)</h2>
+          <p class="section-sub">Продавай лишние предметы за золото или отправляй на апгрейд.</p>
+        </div>
+        <div id="inventory-list" class="inventory-grid"></div>
+      </section>
+
+      <!-- СТРАНИЦА 3: АПГРЕЙД -->
+      <section id="page-upgrade" class="page-view">
+        <div class="section-head">
+          <h2>Апгрейд карт и брони</h2>
+          <p class="section-sub">Повышай редкость через колесо шанса. При неудаче предмет сгорает.</p>
+        </div>
+
+        <div class="upgrade-box">
+          <div class="upgrade-slots">
+            <div class="upgrade-slot">
+              <div class="upgrade-slot__title">Исходный предмет</div>
+              <div id="upgrade-source-preview" class="upgrade-empty">Выбери предмет ниже</div>
+            </div>
+
+            <div class="upgrade-arrow">✦ → ✦</div>
+
+            <div class="upgrade-slot">
+              <div class="upgrade-slot__title">Цель апгрейда</div>
+              <div id="upgrade-target-preview" class="upgrade-empty">Следующая редкость</div>
+            </div>
+          </div>
+
+          <div class="upgrade-wheel-wrap">
+            <div class="upgrade-wheel-label">
+              <span>Колесо апгрейда</span>
+              <span id="upgrade-wheel-status">Выбери предмет для расчёта шанса</span>
+            </div>
+
+            <div class="upgrade-dial-stage">
+              <div class="upgrade-dial" id="upgrade-dial">
+                <svg class="upgrade-dial-ticks" viewBox="0 0 280 280" aria-hidden="true">
+                  <g id="upgrade-ticks-group"></g>
+                </svg>
+                <div class="upgrade-dial-sector" id="upgrade-dial-sector"></div>
+                <span class="dial-mark dial-mark--top">100%</span>
+                <span class="dial-mark dial-mark--left">50%</span>
+                <span class="dial-mark dial-mark--right">50%</span>
+                <span class="dial-mark dial-mark--bottom">0%</span>
+                <div class="upgrade-dial-core">
+                  <div class="upgrade-dial-emblem" aria-hidden="true">⬡</div>
+                  <div class="upgrade-dial-percent" id="upgrade-dial-percent">0.00%</div>
+                  <div class="upgrade-dial-tier" id="upgrade-dial-tier">Выберите предмет</div>
+                </div>
+                <div class="upgrade-needle-rotor" id="upgrade-needle-rotor">
+                  <div class="upgrade-needle-arrow"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="upgrade-meta">
+            <div>Шанс успеха: <strong id="upgrade-chance-text">—</strong></div>
+            <div>Стоимость апгрейда: <strong id="upgrade-cost-text">—</strong></div>
+            <button type="button" id="run-upgrade-btn" class="case-open-btn" disabled>Крутить апгрейд</button>
+          </div>
+
+          <div class="section-head" style="margin-top: 22px;">
+            <h3>Доступные для апгрейда предметы</h3>
+          </div>
+          <div id="upgrade-candidates-list" class="inventory-grid"></div>
+        </div>
+      </section>
+
+      <!-- СТРАНИЦА 4: ФАРМИЛКА -->
+      <section id="page-farm" class="page-view">
+        <div class="section-head">
+          <h2>Фармилка золота</h2>
+          <p class="section-sub">Кнопки появляются раз в секунду и исчезают через 1 секунду. За нажатие дают 2–10 золота.</p>
+        </div>
+
+        <div class="farm-toolbar">
+          <div class="farm-stats">
+            <div>Зафармлено за сессию: <strong id="farm-earned-total">0</strong> золота</div>
+            <div>Успешных кликов: <strong id="farm-hits-count">0</strong></div>
+          </div>
+          <button type="button" id="toggle-farm-btn" class="case-open-btn">Старт фарма</button>
+        </div>
+
+        <div id="farm-arena" class="farm-arena"></div>
+      </section>
+
+      <!-- СТРАНИЦА 5: БОИ С NPC -->
+      <section id="page-battle" class="page-view">
+        <div class="section-head">
+          <h2>1. Выбор противника (NPC)</h2>
+          <p class="section-sub">Редкие = 2 эл., Эпики = 3 эл., Легендарные = 4 эл., Мифические = 4.5 эл., Секретные = 0–5.5 эл. На каждом ходу всегда 10 эликсира.</p>
+        </div>
+
+        <div id="npc-tier-grid" class="npc-grid"></div>
+
+        <!-- Выбор колоды (от 1 до 5 карт) -->
+        <div class="battle-setup-panel">
+          <div class="deck-builder-header">
+            <div>
+              <h3 style="margin: 0;">2. Сборка колоды перед боем (1–5 карт)</h3>
+              <p class="section-sub" style="margin: 4px 0 0;">Нажми на карты из инвентаря, чтобы собрать колоду минимум из 1 и максимум из 5 карт.</p>
+            </div>
+            <span id="deck-selected-count" class="deck-count-pill">Выбрано: 1 / 5 (мин. 1)</span>
+          </div>
+
+          <div id="deck-builder-list" class="deck-pool-grid"></div>
+        </div>
+
+        <!-- Экипировка брони перед боем -->
+        <div class="battle-setup-panel">
+          <div class="section-head">
+            <h3>3. Экипировка брони перед боем</h3>
+            <p class="section-sub">Одень Шлем, Нагрудник, Поножи и Ботинки — они дадут пассивные бонусы к HP, защите, щиту, парированию и вампиризму.</p>
+          </div>
+
+          <div id="armor-loadout-grid" class="armor-slots-grid"></div>
+          <div id="armor-buffs-summary" class="armor-buffs-summary"></div>
+        </div>
+
+        <!-- Запуск и арена ручного боя -->
+        <div class="battle-setup-panel">
+          <div class="battle-action-bar" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <div id="battle-selected-summary">Выберите противника и начните бой</div>
+            <div class="battle-controls-group">
+              <button type="button" id="start-battle-btn" class="case-open-btn">Начать бой</button>
+              <button type="button" id="end-turn-btn" class="case-open-btn" disabled>Завершить ход</button>
+              <button type="button" id="reset-battle-btn" class="secondary-btn">Сбросить бой</button>
+            </div>
+          </div>
+
+          <div class="battle-arena" id="battle-arena">
+            <div class="combatant-card combatant-card--player" id="player-combatant-card">
+              <div class="combatant-role">ТЫ (ИГРОК)</div>
+              <div class="combatant-name" id="player-fighter-name">Герой Арены</div>
+              <div class="combatant-sub" id="player-fighter-ability">Эликсир: 10 / 10 · Ход: 0</div>
+              <div class="hp-bar-wrap">
+                <div class="hp-bar-fill hp-bar-fill--player" id="player-hp-bar" style="width: 100%;"></div>
+              </div>
+              <div class="combatant-stats">
+                <span id="player-hp-text">HP: 0 / 0</span>
+                <span id="player-shield-text">Щит: 0</span>
+                <span id="player-elixir-text">Эликсир: 10/10</span>
+              </div>
+            </div>
+
+            <div class="battle-vs-badge">VS</div>
+
+            <div class="combatant-card combatant-card--npc" id="npc-combatant-card">
+              <div class="combatant-role" id="npc-role-tag">ПРОТИВНИК</div>
+              <div class="combatant-name" id="npc-fighter-name">—</div>
+              <div class="combatant-sub" id="npc-fighter-ability">Выберите NPC</div>
+              <div class="hp-bar-wrap">
+                <div class="hp-bar-fill hp-bar-fill--npc" id="npc-hp-bar" style="width: 100%;"></div>
+              </div>
+              <div class="combatant-stats">
+                <span id="npc-hp-text">HP: 0 / 0</span>
+                <span id="npc-shield-text">Щит: 0</span>
+                <span id="npc-atk-text">ATK: 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Рука карт игрока в бою -->
+          <div class="battle-hand-wrap">
+            <div class="battle-hand-header">
+              <h3>Твоя рука карт (на каждом ходу 10 эликсира и обновление карт)</h3>
+            </div>
+            <div id="battle-hand-list" class="battle-hand-grid">
+              <p class="section-sub">Нажми «Начать бой», чтобы получить стартовую руку карт.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="battle-log-box">
+          <div class="battle-log-title">Журнал боя</div>
+          <div id="battle-log" class="battle-log">
+            <div class="battle-log-line">Выберите от 1 до 5 карт в колоду, NPC и броню, затем нажмите «Начать бой».</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Полноэкранная символьная анимация победы / поражения -->
+  <div id="outcome-overlay" class="outcome-screen-overlay" aria-hidden="true">
+    <div id="outcome-card" class="outcome-card outcome-card--win">
+      <div id="outcome-symbols" class="outcome-symbols-row">✦ ❖ ★ ◈ ✦</div>
+      <div id="outcome-title" class="outcome-title">WINNER</div>
+      <p id="outcome-subtitle" class="outcome-subtitle"></p>
+      <button type="button" id="close-outcome-btn" class="case-open-btn">Продолжить</button>
+    </div>
+  </div>
+
+  <!-- Модалка выбора брони для слота -->
+  <div id="armor-picker-modal" class="case-modal" aria-hidden="true">
+    <div class="case-spinner-box auth-modal-box" style="max-width: 560px;">
+      <div class="case-modal-header">
+        <div>
+          <h3 id="armor-picker-title">Выбор брони</h3>
+          <small>Выберите предмет из инвентаря или снимите текущий</small>
+        </div>
+        <button type="button" id="close-armor-picker-btn" class="close-modal-btn">✕</button>
+      </div>
+      <div id="armor-picker-options" class="armor-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- Модалка входа и регистрации по почте -->
+  <div id="auth-modal" class="case-modal" aria-hidden="true">
+    <div class="case-spinner-box auth-modal-box">
+      <div class="case-modal-header">
+        <div>
+          <h3 id="auth-modal-title">Вход по почте</h3>
+          <small>Введите корректный e-mail и пароль</small>
+        </div>
+        <button type="button" id="close-auth-btn" class="close-modal-btn">✕</button>
+      </div>
+
+      <div class="auth-switch">
+        <button type="button" id="mode-login-btn" class="auth-mode-btn is-active">Вход</button>
+        <button type="button" id="mode-register-btn" class="auth-mode-btn">Регистрация</button>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <label class="auth-label">
+          Электронная почта
+          <input type="email" id="auth-email-input" required placeholder="player@example.com" class="auth-input" />
+        </label>
+        <label class="auth-label">
+          Пароль
+          <input type="password" id="auth-password-input" required minlength="4" placeholder="Минимум 4 символа" class="auth-input" />
+        </label>
+        <div id="auth-error-text" class="auth-error"></div>
+        <button type="submit" id="auth-submit-btn" class="case-open-btn" style="width: 100%;">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модалка открытия кейса -->
+  <div id="case-modal" class="case-modal" aria-hidden="true">
+    <div class="case-spinner-box">
+      <div class="case-modal-header">
+        <div>
+          <h3 data-case-title>Кейс</h3>
+          <small data-case-price>Цена: 100 золота</small>
+        </div>
+        <button type="button" data-close-btn class="close-modal-btn">✕</button>
+      </div>
+
+      <div class="spinner-viewport">
+        <div class="spinner-pointer"></div>
+        <div class="spinner-track" data-spinner-track></div>
+      </div>
+
+      <div class="case-result-banner">
+        <div data-result-text>Готов к открытию</div>
+        <button type="button" class="case-open-btn" data-spin-btn>Крутить (100 золота)</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
