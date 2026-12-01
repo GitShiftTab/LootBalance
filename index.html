@@ -41,7 +41,7 @@
         <div>
           <div class="eyebrow">СИМВОЛЬНАЯ АРЕНА</div>
           <h1 id="page-title">Кейсы карт и брони</h1>
-          <p id="page-subtitle" class="subtitle">Каждый кейс стоит 100 золота. Во время прокрутки видна только редкость.</p>
+          <p id="page-subtitle" class="subtitle">Каждый кейс стоит 100 золота. Можно открывать от 1 до 10 кейсов за раз.</p>
         </div>
 
         <div class="balance-card">
@@ -62,7 +62,7 @@
       <section id="page-inventory" class="page-view">
         <div class="section-head">
           <h2>Мои карты и броня (<span id="inventory-count">0</span>)</h2>
-          <p class="section-sub">Продавай лишние предметы за золото или отправляй на апгрейд.</p>
+          <p class="section-sub">Продавай лишние карты и броню за золото или отправляй на апгрейд.</p>
         </div>
         <div id="inventory-list" class="inventory-grid"></div>
       </section>
@@ -148,89 +148,198 @@
         <div id="farm-arena" class="farm-arena"></div>
       </section>
 
-      <!-- СТРАНИЦА 5: БОИ С NPC -->
+      <!-- СТРАНИЦА 5: ПОЭТАПНЫЕ БОИ В СТИЛЕ SLAY THE SPIRE 2 -->
       <section id="page-battle" class="page-view">
-        <div class="section-head">
-          <h2>1. Выбор противника (NPC)</h2>
-          <p class="section-sub">Редкие = 2 эл., Эпики = 3 эл., Легендарные = 4 эл., Мифические = 4.5 эл., Секретные = 0–5.5 эл. На каждом ходу всегда 10 эликсира.</p>
+        <div class="sts-stepper-bar" id="battle-stepper-bar">
+          <div class="sts-step-pill" data-step-indicator="npc">
+            <span class="sts-step-num">1</span>
+            <span>Выбор NPC</span>
+          </div>
+          <div class="sts-step-divider">›</div>
+          <div class="sts-step-pill" data-step-indicator="cards">
+            <span class="sts-step-num">2</span>
+            <span>Выбор карт</span>
+          </div>
+          <div class="sts-step-divider">›</div>
+          <div class="sts-step-pill" data-step-indicator="armor">
+            <span class="sts-step-num">3</span>
+            <span>Выбор брони</span>
+          </div>
+          <div class="sts-step-divider">›</div>
+          <div class="sts-step-pill" data-step-indicator="combat">
+            <span class="sts-step-num">4</span>
+            <span>Бой</span>
+          </div>
         </div>
 
-        <div id="npc-tier-grid" class="npc-grid"></div>
+        <!-- ЭТАП 1: ВЫБОР NPC -->
+        <div id="battle-stage-npc" class="battle-stage-panel is-active">
+          <div class="section-head">
+            <h2>Шаг 1. Выбери противника (NPC)</h2>
+            <p class="section-sub">Сначала выбери цель — на следующих шагах откроются подбор карт и брони.</p>
+          </div>
 
-        <!-- Выбор колоды (от 1 до 5 карт) -->
-        <div class="battle-setup-panel">
+          <div id="npc-tier-grid" class="npc-grid"></div>
+
+          <div class="sts-step-footer">
+            <div id="step1-npc-summary" class="sts-step-caption">Выбран NPC: —</div>
+            <button type="button" id="step-to-cards-btn" class="case-open-btn">
+              Далее: выбор карт →
+            </button>
+          </div>
+        </div>
+
+        <!-- ЭТАП 2: ВЫБОР КАРТ -->
+        <div id="battle-stage-cards" class="battle-stage-panel">
           <div class="deck-builder-header">
             <div>
-              <h3 style="margin: 0;">2. Сборка колоды перед боем (1–5 карт)</h3>
-              <p class="section-sub" style="margin: 4px 0 0;">Нажми на карты из инвентаря, чтобы собрать колоду минимум из 1 и максимум из 5 карт.</p>
+              <h2 style="margin: 0;">Шаг 2. Выбери карты в колоду (1–5 карт)</h2>
+              <p class="section-sub" style="margin: 4px 0 0;">Редкие = 2 эл., Эпики = 3 эл., Легендарные = 4 эл., Мифические = 4.5 эл., Секретные = 0–5.5 эл.</p>
             </div>
             <span id="deck-selected-count" class="deck-count-pill">Выбрано: 1 / 5 (мин. 1)</span>
           </div>
 
           <div id="deck-builder-list" class="deck-pool-grid"></div>
+
+          <div class="sts-step-footer">
+            <button type="button" id="step-back-to-npc-btn" class="secondary-btn">← Назад к NPC</button>
+            <button type="button" id="step-to-armor-btn" class="case-open-btn">
+              Далее: выбор брони →
+            </button>
+          </div>
         </div>
 
-        <!-- Экипировка брони перед боем -->
-        <div class="battle-setup-panel">
+        <!-- ЭТАП 3: ВЫБОР БРОНИ (С КНОПКОЙ «ПРОПУСТИТЬ») -->
+        <div id="battle-stage-armor" class="battle-stage-panel">
           <div class="section-head">
-            <h3>3. Экипировка брони перед боем</h3>
-            <p class="section-sub">Одень Шлем, Нагрудник, Поножи и Ботинки — они дадут пассивные бонусы к HP, защите, щиту, парированию и вампиризму.</p>
+            <h2>Шаг 3. Экипировка брони</h2>
+            <p class="section-sub">Надень броню для пассивных бонусов или нажми «Пропустить», чтобы сразу перейти в бой.</p>
           </div>
 
           <div id="armor-loadout-grid" class="armor-slots-grid"></div>
           <div id="armor-buffs-summary" class="armor-buffs-summary"></div>
+
+          <div class="sts-step-footer">
+            <button type="button" id="step-back-to-cards-btn" class="secondary-btn">← Назад к картам</button>
+            <div class="battle-controls-group">
+              <button type="button" id="skip-armor-btn" class="secondary-btn">Пропустить броню</button>
+              <button type="button" id="start-battle-btn" class="case-open-btn">Начать бой ⚔</button>
+            </div>
+          </div>
         </div>
 
-        <!-- Запуск и арена ручного боя -->
-        <div class="battle-setup-panel">
-          <div class="battle-action-bar" style="margin-top: 0; padding-top: 0; border-top: none;">
-            <div id="battle-selected-summary">Выберите противника и начните бой</div>
+        <!-- ЭТАП 4: БОЙ В СТИЛЕ SLAY THE SPIRE 2 -->
+        <div id="battle-stage-combat" class="battle-stage-panel">
+          <div class="sts-top-hud">
+            <div class="sts-hud-chips">
+              <span class="sts-hud-chip" id="sts-turn-badge">Ход 1</span>
+              <span class="sts-hud-chip sts-hud-chip--gold" id="battle-selected-summary">Награда: +90 золота</span>
+            </div>
             <div class="battle-controls-group">
-              <button type="button" id="start-battle-btn" class="case-open-btn">Начать бой</button>
-              <button type="button" id="end-turn-btn" class="case-open-btn" disabled>Завершить ход</button>
-              <button type="button" id="reset-battle-btn" class="secondary-btn">Сбросить бой</button>
+              <button type="button" id="change-loadout-btn" class="secondary-btn">Сменить выбор (Этапы)</button>
+              <button type="button" id="reset-battle-btn" class="secondary-btn">Перезапуск боя</button>
             </div>
           </div>
 
-          <div class="battle-arena" id="battle-arena">
-            <div class="combatant-card combatant-card--player" id="player-combatant-card">
-              <div class="combatant-role">ТЫ (ИГРОК)</div>
-              <div class="combatant-name" id="player-fighter-name">Герой Арены</div>
-              <div class="combatant-sub" id="player-fighter-ability">Эликсир: 10 / 10 · Ход: 0</div>
-              <div class="hp-bar-wrap">
-                <div class="hp-bar-fill hp-bar-fill--player" id="player-hp-bar" style="width: 100%;"></div>
+          <div class="sts-arena-stage" id="battle-arena">
+            <svg class="sts-arena-backdrop-svg" viewBox="0 0 960 320" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="stsSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#090e17" />
+                  <stop offset="55%" stop-color="#14202b" />
+                  <stop offset="100%" stop-color="#1a2a24" />
+                </linearGradient>
+                <linearGradient id="stsGroundGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#22362a" />
+                  <stop offset="100%" stop-color="#0d1411" />
+                </linearGradient>
+                <radialGradient id="stsTorchGlowLeft" cx="0.22" cy="0.65" r="0.35">
+                  <stop offset="0%" stop-color="rgba(86, 224, 200, 0.24)" />
+                  <stop offset="100%" stop-color="rgba(86, 224, 200, 0)" />
+                </radialGradient>
+                <radialGradient id="stsTorchGlowRight" cx="0.78" cy="0.62" r="0.38">
+                  <stop offset="0%" stop-color="rgba(210, 195, 72, 0.22)" />
+                  <stop offset="100%" stop-color="rgba(210, 195, 72, 0)" />
+                </radialGradient>
+              </defs>
+              <rect width="960" height="320" fill="url(#stsSkyGrad)" />
+              <rect width="960" height="320" fill="url(#stsTorchGlowLeft)" />
+              <rect width="960" height="320" fill="url(#stsTorchGlowRight)" />
+              <!-- Колонны и арки древних руин -->
+              <path d="M0 320 L0 48 L95 20 L145 70 L145 320 Z" fill="#0d151c" opacity="0.88" />
+              <path d="M180 320 L180 95 L235 72 L275 110 L275 320 Z" fill="#101b22" opacity="0.72" />
+              <path d="M430 320 L430 130 Q480 85 530 130 L530 320 Z" fill="#0d161d" opacity="0.65" />
+              <path d="M685 320 L685 88 L740 64 L780 105 L780 320 Z" fill="#101b22" opacity="0.74" />
+              <path d="M815 320 L815 56 L900 22 L960 65 L960 320 Z" fill="#0d151c" opacity="0.9" />
+              <!-- Пол арены -->
+              <path d="M0 228 Q240 214 480 226 T960 222 L960 320 L0 320 Z" fill="url(#stsGroundGrad)" />
+              <line x1="0" y1="226" x2="960" y2="224" stroke="rgba(148, 224, 180, 0.16)" stroke-width="2" />
+            </svg>
+
+            <!-- ИГРОК СЛЕВА -->
+            <div class="sts-fighter sts-fighter--player" id="player-combatant-card">
+              <div class="sts-sprite-wrap">
+                <div class="sts-floating-layer" id="player-floating-layer"></div>
+                <div class="sts-character-art" id="player-character-art"></div>
               </div>
-              <div class="combatant-stats">
-                <span id="player-hp-text">HP: 0 / 0</span>
-                <span id="player-shield-text">Щит: 0</span>
-                <span id="player-elixir-text">Эликсир: 10/10</span>
+              <div class="combatant-name" id="player-fighter-name">Герой Арены</div>
+              <div class="combatant-sub" id="player-fighter-ability">Защита 0% · Парир. 0% · Вамп. 0%</div>
+              <div class="hp-bar-wrap sts-hp-bar">
+                <div class="hp-bar-fill hp-bar-fill--player" id="player-hp-bar" style="width: 100%;"></div>
+                <span class="sts-hp-overlay-text" id="player-hp-text">150 / 150</span>
+              </div>
+              <div class="sts-badge-row">
+                <span class="sts-block-pill" id="player-shield-text">🛡 0</span>
+                <span class="sts-meta-pill" id="player-deck-counter">Колода: 0</span>
               </div>
             </div>
 
-            <div class="battle-vs-badge">VS</div>
+            <!-- ПРОТИВНИК СПРАВА С НАМЕРЕНИЕМ В СТИЛЕ SLAY THE SPIRE 2 -->
+            <div class="sts-fighter sts-fighter--npc" id="npc-combatant-card">
+              <div class="sts-intent-bubble" id="npc-intent-box">
+                <span class="sts-intent-icon" id="npc-intent-icon">⚔</span>
+                <span class="sts-intent-value" id="npc-atk-text">18</span>
+                <span class="sts-intent-label" id="npc-intent-label">Атака</span>
+              </div>
 
-            <div class="combatant-card combatant-card--npc" id="npc-combatant-card">
-              <div class="combatant-role" id="npc-role-tag">ПРОТИВНИК</div>
+              <div class="sts-sprite-wrap">
+                <div class="sts-floating-layer" id="npc-floating-layer"></div>
+                <div class="sts-character-art" id="npc-character-art"></div>
+              </div>
+
+              <div class="combatant-role" id="npc-role-tag">СЛАБЫЙ NPC</div>
               <div class="combatant-name" id="npc-fighter-name">—</div>
               <div class="combatant-sub" id="npc-fighter-ability">Выберите NPC</div>
-              <div class="hp-bar-wrap">
+              <div class="hp-bar-wrap sts-hp-bar">
                 <div class="hp-bar-fill hp-bar-fill--npc" id="npc-hp-bar" style="width: 100%;"></div>
+                <span class="sts-hp-overlay-text" id="npc-hp-text">0 / 0</span>
               </div>
-              <div class="combatant-stats">
-                <span id="npc-hp-text">HP: 0 / 0</span>
-                <span id="npc-shield-text">Щит: 0</span>
-                <span id="npc-atk-text">ATK: 0</span>
+              <div class="sts-badge-row">
+                <span class="sts-block-pill sts-block-pill--npc" id="npc-shield-text">🛡 0</span>
+                <span class="sts-meta-pill" id="npc-card-tag">Карта</span>
               </div>
             </div>
           </div>
 
-          <!-- Рука карт игрока в бою -->
-          <div class="battle-hand-wrap">
-            <div class="battle-hand-header">
-              <h3>Твоя рука карт (на каждом ходу 10 эликсира и обновление карт)</h3>
+          <!-- НИЖНЯЯ ПАНЕЛЬ КАК В SLAY THE SPIRE 2: ЭНЕРГИЯ СЛЕВА + РУКА В ЦЕНТРЕ + END TURN СПРАВА -->
+          <div class="sts-bottom-dock">
+            <div class="sts-energy-orb-wrap">
+              <div class="sts-energy-orb" id="player-elixir-orb">
+                <span class="sts-energy-val" id="player-elixir-text">10/10</span>
+              </div>
+              <span class="sts-energy-caption">ЭЛИКСИР</span>
             </div>
-            <div id="battle-hand-list" class="battle-hand-grid">
-              <p class="section-sub">Нажми «Начать бой», чтобы получить стартовую руку карт.</p>
+
+            <div class="sts-hand-fan-wrap">
+              <div id="battle-hand-list" class="sts-hand-grid">
+                <p class="section-sub">Карты появятся после начала боя.</p>
+              </div>
+            </div>
+
+            <div class="sts-end-turn-wrap">
+              <button type="button" id="end-turn-btn" class="sts-end-turn-btn" disabled>
+                Завершить ход
+              </button>
             </div>
           </div>
         </div>
@@ -238,7 +347,7 @@
         <div class="battle-log-box">
           <div class="battle-log-title">Журнал боя</div>
           <div id="battle-log" class="battle-log">
-            <div class="battle-log-line">Выберите от 1 до 5 карт в колоду, NPC и броню, затем нажмите «Начать бой».</div>
+            <div class="battle-log-line">Этап 1: выберите NPC, затем карты и броню (или пропустите броню) для старта боя.</div>
           </div>
         </div>
       </section>
@@ -300,7 +409,7 @@
     </div>
   </div>
 
-  <!-- Модалка открытия кейса -->
+  <!-- Модалка открытия кейса (от 1 до 10 штук) -->
   <div id="case-modal" class="case-modal" aria-hidden="true">
     <div class="case-spinner-box">
       <div class="case-modal-header">
@@ -311,10 +420,17 @@
         <button type="button" data-close-btn class="close-modal-btn">✕</button>
       </div>
 
-      <div class="spinner-viewport">
+      <div class="case-qty-bar">
+        <span class="case-qty-label">Количество кейсов:</span>
+        <div class="case-qty-pills" data-qty-pills></div>
+      </div>
+
+      <div class="spinner-viewport" data-single-spinner>
         <div class="spinner-pointer"></div>
         <div class="spinner-track" data-spinner-track></div>
       </div>
+
+      <div class="multi-drop-grid" data-multi-drop-grid style="display: none;"></div>
 
       <div class="case-result-banner">
         <div data-result-text>Готов к открытию</div>

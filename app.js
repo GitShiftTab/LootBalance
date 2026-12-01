@@ -11,60 +11,66 @@ const NPC_OPPONENTS = [
     id: 'npc-weak',
     tierLabel: 'Слабый NPC',
     name: 'Гоблин-Сборщик',
-    reward: 90,
+    glyph: '◈',
+    reward: 110,
     deck: [
-      { name: 'Осколок Руды', atk: 18, hp: 80, abilityType: 'shield', shieldAmount: 14, abilityText: 'Панцирь: +14 щита при ходе' },
-      { name: 'Ржавый Нож', atk: 21, hp: 70, abilityType: 'bonus_hit', bonusDmg: 8, abilityText: 'Укол: +8 урона' }
+      { name: 'Осколок Руды', atk: 16, hp: 72, abilityType: 'shield', shieldAmount: 12, abilityText: 'Панцирь: +12 щита при ходе' },
+      { name: 'Ржавый Нож', atk: 19, hp: 64, abilityType: 'bonus_hit', bonusDmg: 6, abilityText: 'Укол: +6 урона' }
     ]
   },
   {
     id: 'npc-medium',
     tierLabel: 'Средний NPC',
     name: 'Страж Символов',
-    reward: 180,
+    glyph: '❖',
+    reward: 210,
     deck: [
-      { name: 'Печать Глифа', atk: 29, hp: 115, abilityType: 'shield', shieldAmount: 24, abilityText: 'Глиф-щит: +24 щита при ходе' },
-      { name: 'Каратель Пути', atk: 33, hp: 105, abilityType: 'vampirism', lifesteal: 0.28, abilityText: 'Кража сил: лечит 28% от урона' }
+      { name: 'Печать Глифа', atk: 25, hp: 102, abilityType: 'shield', shieldAmount: 18, abilityText: 'Глиф-щит: +18 щита при ходе' },
+      { name: 'Каратель Пути', atk: 28, hp: 96, abilityType: 'vampirism', lifesteal: 0.22, abilityText: 'Кража сил: лечит 22% от урона' }
     ]
   },
   {
     id: 'npc-strong',
     tierLabel: 'Сильный NPC',
     name: 'Архонт Бездны',
-    reward: 320,
+    glyph: '⟁',
+    reward: 360,
     deck: [
-      { name: 'Тёмный Оракул', atk: 42, hp: 155, abilityType: 'heal', healAmount: 22, abilityText: 'Поток Бездны: лечит 22 HP' },
-      { name: 'Клинок Разлома', atk: 48, hp: 145, abilityType: 'bonus_hit', bonusDmg: 18, abilityText: 'Разлом: +18 урона' }
+      { name: 'Тёмный Оракул', atk: 35, hp: 136, abilityType: 'heal', healAmount: 18, abilityText: 'Поток Бездны: лечит 18 HP' },
+      { name: 'Клинок Разлома', atk: 39, hp: 128, abilityType: 'bonus_hit', bonusDmg: 12, abilityText: 'Разлом: +12 урона' }
     ]
   },
   {
     id: 'npc-boss',
     tierLabel: 'Босс',
     name: 'Повелитель Матрицы',
-    reward: 550,
+    glyph: '⬡',
+    reward: 620,
     deck: [
-      { name: 'Ядро Символов', atk: 56, hp: 215, abilityType: 'vampirism', lifesteal: 0.34, abilityText: 'Матричный вампиризм: лечит 34% от урона' },
-      { name: 'Владыка Кода', atk: 62, hp: 205, abilityType: 'shield', shieldAmount: 38, abilityText: 'Силовое поле: +38 щита' }
+      { name: 'Ядро Символов', atk: 46, hp: 182, abilityType: 'vampirism', lifesteal: 0.26, abilityText: 'Матричный вампиризм: лечит 26% от урона' },
+      { name: 'Владыка Кода', atk: 50, hp: 174, abilityType: 'shield', shieldAmount: 26, abilityText: 'Силовое поле: +26 щита' }
     ]
   },
   {
     id: 'npc-overlord',
     tierLabel: 'Мифический NPC',
     name: 'Страж Разлома',
-    reward: 800,
+    glyph: '✧',
+    reward: 900,
     deck: [
-      { name: 'Сфера Сингулярности', atk: 68, hp: 260, abilityType: 'heal', healAmount: 34, abilityText: 'Сингулярность: лечит 34 HP' },
-      { name: 'Жнец Реальности', atk: 75, hp: 250, abilityType: 'bonus_hit', bonusDmg: 26, abilityText: 'Жатва: +26 урона' }
+      { name: 'Сфера Сингулярности', atk: 56, hp: 220, abilityType: 'heal', healAmount: 26, abilityText: 'Сингулярность: лечит 26 HP' },
+      { name: 'Жнец Реальности', atk: 62, hp: 210, abilityType: 'bonus_hit', bonusDmg: 16, abilityText: 'Жатва: +16 урона' }
     ]
   },
   {
     id: 'npc-emperor',
     tierLabel: 'Секретный Босс',
     name: 'Император Символов',
-    reward: 1200,
+    glyph: '✵',
+    reward: 1350,
     deck: [
-      { name: 'Абсолютный Глиф', atk: 84, hp: 320, abilityType: 'vampirism', lifesteal: 0.4, abilityText: 'Абсолютный вампиризм: лечит 40% от урона' },
-      { name: 'Корона Вечности', atk: 92, hp: 310, abilityType: 'shield', shieldAmount: 50, abilityText: 'Вечный барьер: +50 щита' }
+      { name: 'Абсолютный Глиф', atk: 68, hp: 265, abilityType: 'vampirism', lifesteal: 0.3, abilityText: 'Абсолютный вампиризм: лечит 30% от урона' },
+      { name: 'Корона Вечности', atk: 74, hp: 255, abilityType: 'shield', shieldAmount: 34, abilityText: 'Вечный барьер: +34 щита' }
     ]
   }
 ];
@@ -72,7 +78,7 @@ const NPC_OPPONENTS = [
 const PAGE_META = {
   cases: {
     title: 'Кейсы карт и брони',
-    subtitle: 'Каждый кейс стоит 100 золота. Во время прокрутки видна только редкость.'
+    subtitle: 'Каждый кейс стоит 100 золота. Открывай по 1 или пачкой от 1 до 10 штук.'
   },
   inventory: {
     title: 'Инвентарь',
@@ -80,15 +86,15 @@ const PAGE_META = {
   },
   upgrade: {
     title: 'Апгрейд карт и брони',
-    subtitle: 'Улучшай карты и броню до следующей редкости через колесо шанса.'
+    subtitle: 'Улучшай карты и броню до следующей редкости бесплатно через колесо шанса.'
   },
   farm: {
     title: 'Фармилка',
     subtitle: 'Кнопки появляются раз в секунду и пропадают через 1 секунду. Награда: 2–10 золота.'
   },
   battle: {
-    title: 'Бои с NPC',
-    subtitle: '6 усиленных противников, колода 1–5 карт, сбалансированные статы и 10 эликсира каждый ход.'
+    title: 'Бои — Арена Символов',
+    subtitle: 'Этапы: 1. Выбор NPC → 2. Выбор карт → 3. Выбор брони (или пропуск) → 4. Бросок карт на арене.'
   }
 };
 
@@ -101,9 +107,9 @@ function formatElixir(value) {
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }
 
-// Редкая = 2, Эпическая = 3, Легендарная = 4, Мифическая = 4.5, Секретная = рандом 0..5.5 (шаг 0.5)
+// Редкая = 1.5, Эпическая = 2.5, Легендарная = 3.5, Мифическая = 4, Секретная = рандом 0..4.5 (шаг 0.5)
 function rollSecretElixirCost() {
-  const steps = Math.floor(Math.random() * 12);
+  const steps = Math.floor(Math.random() * 10);
   return roundElixir(steps * 0.5);
 }
 
@@ -111,33 +117,33 @@ function getCardElixirCost(card, options = {}) {
   const { rerollSecret = false } = options;
   const rarityId = card?.rarityId || 'rare';
 
-  if (rarityId === 'rare') return 2;
-  if (rarityId === 'epic') return 3;
-  if (rarityId === 'legendary') return 4;
-  if (rarityId === 'mythic') return 4.5;
+  if (rarityId === 'rare') return 1.5;
+  if (rarityId === 'epic') return 2.5;
+  if (rarityId === 'legendary') return 3.5;
+  if (rarityId === 'mythic') return 4;
   if (rarityId === 'secret') {
     if (!rerollSecret && typeof card.rolledElixirCost === 'number') {
       return roundElixir(card.rolledElixirCost);
     }
     return rollSecretElixirCost();
   }
-  return 2;
+  return 1.5;
 }
 
 function getElixirDisplayLabel(card) {
   if (card?.rarityId === 'secret') {
-    return '0–5.5 (рандом)';
+    return '0–4.5';
   }
   return formatElixir(getCardElixirCost(card));
 }
 
-// Балансировка характеристик карт по редкости
+// Сбалансированные характеристики карт по редкости
 const RARITY_BALANCE_PROFILES = {
-  rare: { atk: 20, hp: 78 },
-  epic: { atk: 30, hp: 105 },
-  legendary: { atk: 42, hp: 138 },
-  mythic: { atk: 54, hp: 172 },
-  secret: { atk: 68, hp: 210 }
+  rare: { atk: 24, hp: 82 },
+  epic: { atk: 34, hp: 112 },
+  legendary: { atk: 46, hp: 145 },
+  mythic: { atk: 58, hp: 180 },
+  secret: { atk: 74, hp: 220 }
 };
 
 function getBalancedCardStats(card) {
@@ -145,14 +151,298 @@ function getBalancedCardStats(card) {
   const rawAtk = Number(card?.atk) || profile.atk;
   const rawHp = Number(card?.hp) || profile.hp;
 
-  // Мягко сводим крайние значения к профилю редкости, сохраняя индивидуальность карты
-  const balancedAtk = Math.round(rawAtk * 0.45 + profile.atk * 0.55);
-  const balancedHp = Math.round(rawHp * 0.45 + profile.hp * 0.55);
+  const balancedAtk = Math.round(rawAtk * 0.4 + profile.atk * 0.6);
+  const balancedHp = Math.round(rawHp * 0.4 + profile.hp * 0.6);
 
   return {
-    atk: Math.max(12, balancedAtk),
-    hp: Math.max(50, balancedHp)
+    atk: Math.max(14, balancedAtk),
+    hp: Math.max(55, balancedHp)
   };
+}
+
+// Проработанный арт карт и брони
+function getCardArtSVG(card) {
+  const rarity = RARITIES[card?.rarityId] || RARITIES.rare;
+  const accent = rarity.color || '#4cc9f0';
+  const uid = `art_${(card?.uid || card?.id || Math.random().toString(36).slice(2, 7)).replace(/[^a-zA-Z0-9_]/g, '')}`;
+
+  if (card?.itemType === 'armor') {
+    if (card.slot === 'helmet') {
+      return `
+        <svg viewBox="0 0 96 88" aria-hidden="true">
+          <defs>
+            <linearGradient id="${uid}_metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#64748b" />
+              <stop offset="50%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0b1120" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="48" cy="79" rx="28" ry="5" fill="rgba(0,0,0,0.58)" />
+          <path d="M23 52 C23 20, 73 20, 73 52 L78 69 L57 69 L53 46 L43 46 L39 69 L18 69 Z" fill="url(#${uid}_metal)" stroke="${accent}" stroke-width="2.4" />
+          <path d="M34 25 L48 10 L62 25" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M48 25 L48 46" stroke="${accent}" stroke-width="2.2" />
+          <circle cx="48" cy="34" r="4.2" fill="#ffd166" />
+        </svg>`;
+    }
+    if (card.slot === 'chest') {
+      return `
+        <svg viewBox="0 0 96 88" aria-hidden="true">
+          <defs>
+            <linearGradient id="${uid}_chest" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#475569" />
+              <stop offset="100%" stop-color="#111827" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="48" cy="79" rx="28" ry="5" fill="rgba(0,0,0,0.58)" />
+          <path d="M20 22 L36 15 L48 25 L60 15 L76 22 L82 42 L68 47 L65 73 L31 73 L28 47 L14 42 Z" fill="url(#${uid}_chest)" stroke="${accent}" stroke-width="2.4" />
+          <polygon points="48,31 60,46 48,63 36,46" fill="rgba(255,209,102,0.2)" stroke="#ffd166" stroke-width="2" />
+          <circle cx="48" cy="47" r="4.8" fill="${accent}" />
+        </svg>`;
+    }
+    if (card.slot === 'legs') {
+      return `
+        <svg viewBox="0 0 96 88" aria-hidden="true">
+          <ellipse cx="48" cy="80" rx="26" ry="5" fill="rgba(0,0,0,0.58)" />
+          <path d="M26 16 L70 16 L66 74 L53 74 L48 41 L43 74 L30 74 Z" fill="#1e293b" stroke="${accent}" stroke-width="2.4" />
+          <path d="M26 36 L70 36" stroke="#ffd166" stroke-width="2.3" />
+          <circle cx="48" cy="36" r="4.2" fill="${accent}" />
+        </svg>`;
+    }
+    return `
+      <svg viewBox="0 0 96 88" aria-hidden="true">
+        <ellipse cx="48" cy="79" rx="28" ry="5" fill="rgba(0,0,0,0.58)" />
+        <path d="M32 16 L56 16 L59 50 L76 59 L76 74 L30 74 L30 48 Z" fill="#1e293b" stroke="${accent}" stroke-width="2.4" />
+        <path d="M61 27 L75 21 L70 35" fill="none" stroke="#ffd166" stroke-width="2.3" stroke-linecap="round" />
+        <line x1="31" y1="54" x2="58" y2="54" stroke="${accent}" stroke-width="2.1" />
+      </svg>`;
+  }
+
+  if (card?.caseId === 'case-abyss') {
+    return `
+      <svg viewBox="0 0 96 88" aria-hidden="true">
+        <defs>
+          <radialGradient id="${uid}_abyss" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#1b0d33" stop-opacity="0.96" />
+          </radialGradient>
+        </defs>
+        <circle cx="48" cy="44" r="29" fill="url(#${uid}_abyss)" stroke="${accent}" stroke-width="2.3" />
+        <polygon points="48,13 71,44 48,75 25,44" fill="none" stroke="#ffd166" stroke-width="1.9" />
+        <polygon points="48,25 60,44 48,63 36,44" fill="rgba(192,132,252,0.28)" stroke="${accent}" stroke-width="1.7" />
+        <circle cx="48" cy="44" r="7.5" fill="#fae8ff" />
+      </svg>`;
+  }
+
+  if (card?.caseId === 'case-titans') {
+    return `
+      <svg viewBox="0 0 96 88" aria-hidden="true">
+        <polygon points="48,10 77,27 77,61 48,78 19,61 19,27" fill="rgba(245,158,11,0.18)" stroke="${accent}" stroke-width="2.5" />
+        <polygon points="30,25 66,25 59,40 37,40" fill="#334155" stroke="#ffd166" stroke-width="1.9" />
+        <rect x="43" y="40" width="10" height="28" rx="2.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
+        <line x1="27" y1="68" x2="69" y2="68" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" />
+      </svg>`;
+  }
+
+  return `
+    <svg viewBox="0 0 96 88" aria-hidden="true">
+      <circle cx="48" cy="44" r="28" fill="rgba(56,189,248,0.14)" stroke="rgba(148,163,184,0.38)" stroke-width="1.5" stroke-dasharray="4 3" />
+      <polygon points="48,9 57,35 83,44 57,53 48,79 39,53 13,44 39,35" fill="rgba(56,189,248,0.24)" stroke="${accent}" stroke-width="2.3" />
+      <circle cx="48" cy="44" r="8.5" fill="#ffd166" stroke="#0f172a" stroke-width="1.5" />
+    </svg>`;
+}
+
+// Настоящие фигурки персонажей: герой-охотник и детализированные NPC
+function getHeroFighterSVG() {
+  return `
+    <svg viewBox="0 0 144 144" aria-hidden="true">
+      <defs>
+        <linearGradient id="heroCape" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#34d399" />
+          <stop offset="50%" stop-color="#0f766e" />
+          <stop offset="100%" stop-color="#062826" />
+        </linearGradient>
+        <linearGradient id="heroArmor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#090d16" />
+        </linearGradient>
+        <linearGradient id="heroSword" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="55%" stop-color="#e0f2fe" />
+          <stop offset="100%" stop-color="#fde047" />
+        </linearGradient>
+      </defs>
+      <!-- Тень под ногами -->
+      <ellipse cx="70" cy="131" rx="42" ry="8" fill="rgba(0,0,0,0.65)" />
+      <!-- Ноги и сапоги -->
+      <path d="M54 96 L48 128 L60 128 L66 100 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.8" />
+      <path d="M74 96 L82 128 L94 128 L86 98 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.8" />
+      <!-- Развевающийся плащ за спиной -->
+      <path d="M44 48 L18 112 L52 110 L62 84 L78 112 L106 108 L92 48 Z" fill="url(#heroCape)" stroke="#5eead4" stroke-width="2.2" />
+      <!-- Торс и доспех -->
+      <path d="M48 48 L92 48 L86 96 L54 96 Z" fill="url(#heroArmor)" stroke="#94a3b8" stroke-width="2" />
+      <path d="M52 62 L88 62 L85 71 L55 71 Z" fill="#b45309" stroke="#fbbf24" stroke-width="1.4" />
+      <circle cx="70" cy="66.5" r="4" fill="#fde047" />
+      <!-- Наплечник -->
+      <path d="M40 50 C40 41, 58 41, 60 54 L42 58 Z" fill="#334155" stroke="#fbbf24" stroke-width="1.8" />
+      <!-- Голова, капюшон и глаза -->
+      <path d="M49 34 C49 14, 91 14, 92 38 L95 54 L47 52 Z" fill="#115e59" stroke="#99f6e4" stroke-width="2.2" />
+      <ellipse cx="70" cy="36" rx="16" ry="14" fill="#f5d0a9" stroke="#92400e" stroke-width="1.5" />
+      <circle cx="65" cy="36" r="2.6" fill="#0f172a" />
+      <circle cx="76" cy="36" r="2.6" fill="#0f172a" />
+      <circle cx="65.8" cy="35.2" r="0.9" fill="#ffffff" />
+      <circle cx="76.8" cy="35.2" r="0.9" fill="#ffffff" />
+      <path d="M67 42 Q70.5 44.5 74 42" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round" />
+      <!-- Клинок в руке -->
+      <line x1="90" y1="68" x2="132" y2="26" stroke="url(#heroSword)" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="86" y1="62" x2="97" y2="73" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round" />
+      <line x1="82" y1="74" x2="91" y2="66" stroke="#92400e" stroke-width="3.5" stroke-linecap="round" />
+    </svg>`;
+}
+
+function getNpcFighterSVG(npcId) {
+  switch (npcId) {
+    case 'npc-weak':
+      return `
+        <svg viewBox="0 0 144 144" aria-hidden="true">
+          <defs>
+            <radialGradient id="gobSkin" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#a3e635" />
+              <stop offset="65%" stop-color="#4d7c0f" />
+              <stop offset="100%" stop-color="#1a2e05" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="72" cy="131" rx="40" ry="8" fill="rgba(0,0,0,0.65)" />
+          <!-- Ноги -->
+          <path d="M54 98 L49 128 L60 128 L64 100 Z" fill="#4d7c0f" stroke="#bef264" stroke-width="1.6" />
+          <path d="M80 98 L85 128 L96 128 L89 100 Z" fill="#4d7c0f" stroke="#bef264" stroke-width="1.6" />
+          <!-- Туловище и жилет -->
+          <ellipse cx="72" cy="84" rx="24" ry="20" fill="url(#gobSkin)" stroke="#bef264" stroke-width="2" />
+          <path d="M54 72 L90 72 L87 96 L57 96 Z" fill="#5c2d0c" stroke="#d97706" stroke-width="1.6" />
+          <!-- Большая голова и длинные уши -->
+          <path d="M44 46 L18 32 L46 38 Z" fill="#65a30d" stroke="#bef264" stroke-width="1.8" />
+          <path d="M100 46 L126 32 L98 38 Z" fill="#65a30d" stroke="#bef264" stroke-width="1.8" />
+          <circle cx="72" cy="48" r="25" fill="url(#gobSkin)" stroke="#bef264" stroke-width="2.2" />
+          <!-- Выразительные глаза и ухмылка -->
+          <circle cx="61" cy="45" r="5.5" fill="#fef08a" stroke="#1a2e05" stroke-width="1.4" />
+          <circle cx="83" cy="45" r="5.5" fill="#fef08a" stroke="#1a2e05" stroke-width="1.4" />
+          <circle cx="61.5" cy="45" r="2.2" fill="#dc2626" />
+          <circle cx="82.5" cy="45" r="2.2" fill="#dc2626" />
+          <path d="M58 58 Q72 68 86 58" fill="none" stroke="#1a2e05" stroke-width="2.6" stroke-linecap="round" />
+          <polygon points="63,60 66,66 69,61" fill="#fef9c3" />
+          <polygon points="75,61 78,66 81,60" fill="#fef9c3" />
+          <!-- Кинжал сборщика -->
+          <path d="M36 82 L14 68 L22 86 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+        </svg>`;
+    case 'npc-medium':
+      return `
+        <svg viewBox="0 0 144 144" aria-hidden="true">
+          <defs>
+            <linearGradient id="guardPlate" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="72" cy="131" rx="42" ry="8" fill="rgba(0,0,0,0.65)" />
+          <!-- Ноги в поножах -->
+          <rect x="52" y="94" width="13" height="34" rx="4" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.8" />
+          <rect x="79" y="94" width="13" height="34" rx="4" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.8" />
+          <!-- Корпус стража -->
+          <path d="M44 50 L100 50 L94 98 L50 98 Z" fill="url(#guardPlate)" stroke="#93c5fd" stroke-width="2.2" />
+          <polygon points="72,58 84,74 72,90 60,74" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="1.8" />
+          <!-- Шлем и забрало -->
+          <path d="M48 44 C48 20, 96 20, 96 44 L92 54 L52 54 Z" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="2.2" />
+          <rect x="55" y="34" width="34" height="9" rx="3" fill="#090d16" />
+          <circle cx="63" cy="38.5" r="3" fill="#fde047" />
+          <circle cx="81" cy="38.5" r="3" fill="#fde047" />
+          <!-- Рунический щит -->
+          <path d="M22 56 L42 52 L44 82 C44 96, 32 104, 32 104 C32 104, 20 96, 20 82 Z" fill="#1e40af" stroke="#ffd166" stroke-width="2.2" />
+        </svg>`;
+    case 'npc-strong':
+      return `
+        <svg viewBox="0 0 144 144" aria-hidden="true">
+          <defs>
+            <linearGradient id="archonRobe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7e22ce" />
+              <stop offset="100%" stop-color="#2e1065" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="72" cy="131" rx="42" ry="8" fill="rgba(0,0,0,0.65)" />
+          <!-- Мантия архонта -->
+          <path d="M44 52 L28 128 L116 128 L100 52 Z" fill="url(#archonRobe)" stroke="#d8b4fe" stroke-width="2.2" />
+          <path d="M52 62 L92 62 L86 116 L58 116 Z" fill="#3b0764" stroke="#a855f7" stroke-width="1.5" />
+          <!-- Рогатый капюшон и лицо -->
+          <path d="M48 34 L30 14 L54 24 M96 34 L114 14 L90 24" stroke="#f0abfc" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="72" cy="40" r="19" fill="#3b0764" stroke="#e879f9" stroke-width="2.2" />
+          <circle cx="64" cy="40" r="3.6" fill="#f5d0fe" />
+          <circle cx="80" cy="40" r="3.6" fill="#f5d0fe" />
+          <circle cx="72" cy="31" r="2.8" fill="#fde047" />
+          <!-- Посох бездны -->
+          <line x1="114" y1="24" x2="114" y2="128" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="114" cy="22" r="8" fill="#e879f9" stroke="#fae8ff" stroke-width="2" />
+        </svg>`;
+    case 'npc-boss':
+      return `
+        <svg viewBox="0 0 144 144" aria-hidden="true">
+          <defs>
+            <linearGradient id="matrixArmor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="55%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#020617" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="72" cy="131" rx="45" ry="9" fill="rgba(0,0,0,0.7)" />
+          <!-- Массивные ноги -->
+          <rect x="48" y="94" width="16" height="34" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+          <rect x="80" y="94" width="16" height="34" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+          <!-- Тяжёлый корпус с ядром -->
+          <path d="M38 46 L106 46 L98 98 L46 98 Z" fill="url(#matrixArmor)" stroke="#fbbf24" stroke-width="2.4" />
+          <circle cx="72" cy="70" r="14" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.2" />
+          <polygon points="72,60 80,70 72,80 64,70" fill="#fde047" />
+          <!-- Шлем повелителя -->
+          <path d="M46 42 L54 18 L72 28 L90 18 L98 42 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="2.2" />
+          <line x1="56" y1="36" x2="88" y2="36" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" />
+        </svg>`;
+    case 'npc-overlord':
+      return `
+        <svg viewBox="0 0 144 144" aria-hidden="true">
+          <defs>
+            <linearGradient id="riftArmor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9f1239" />
+              <stop offset="100%" stop-color="#280712" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="72" cy="131" rx="45" ry="9" fill="rgba(0,0,0,0.7)" />
+          <path d="M42 50 L26 128 L118 128 L102 50 Z" fill="url(#riftArmor)" stroke="#fb7185" stroke-width="2.3" />
+          <polygon points="72,62 86,84 72,108 58,84" fill="rgba(251,113,133,0.24)" stroke="#fda4af" stroke-width="2" />
+          <!-- Маска разлома -->
+          <polygon points="72,14 98,38 86,56 58,56 46,38" fill="#3b071c" stroke="#fda4af" stroke-width="2.3" />
+          <circle cx="63" cy="39" r="4" fill="#fde047" />
+          <circle cx="81" cy="39" r="4" fill="#fde047" />
+          <path d="M65 48 L72 44 L79 48" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" />
+        </svg>`;
+    default:
+      return `
+        <svg viewBox="0 0 144 144" aria-hidden="true">
+          <defs>
+            <linearGradient id="empCloak" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#be123c" />
+              <stop offset="55%" stop-color="#4c0519" />
+              <stop offset="100%" stop-color="#190209" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="72" cy="131" rx="46" ry="9" fill="rgba(0,0,0,0.72)" />
+          <!-- Имперский плащ и доспехи -->
+          <path d="M38 48 L18 128 L126 128 L106 48 Z" fill="url(#empCloak)" stroke="#ffd166" stroke-width="2.5" />
+          <path d="M48 54 L96 54 L90 112 L54 112 Z" fill="#1e1b2e" stroke="#f59e0b" stroke-width="2" />
+          <polygon points="72,64 85,82 72,100 59,82" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8" />
+          <!-- Лик и золотая корона -->
+          <circle cx="72" cy="38" r="18" fill="#2e1024" stroke="#ffd166" stroke-width="2.2" />
+          <path d="M52 24 L58 8 L72 18 L86 8 L92 24 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8" />
+          <circle cx="64" cy="39" r="3.6" fill="#fef08a" />
+          <circle cx="80" cy="39" r="3.6" fill="#fef08a" />
+          <path d="M64 48 Q72 53 80 48" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
+        </svg>`;
+  }
 }
 
 function isValidEmail(email) {
@@ -175,9 +465,9 @@ function createDefaultProfile(accountName = null) {
         uid: 'starter_1',
         id: 'sp-r1',
         name: 'Руна Искры',
-        cost: 2,
-        atk: 20,
-        hp: 78,
+        cost: 1.5,
+        atk: 24,
+        hp: 82,
         value: 45,
         ability: 'Разряд: +10 урона при розыгрыше',
         rarityId: 'rare',
@@ -189,9 +479,9 @@ function createDefaultProfile(accountName = null) {
         uid: 'starter_2',
         id: 'ti-r1',
         name: 'Каменный Знак',
-        cost: 2,
-        atk: 18,
-        hp: 95,
+        cost: 1.5,
+        atk: 22,
+        hp: 96,
         value: 55,
         ability: 'Монолит: даёт +16 щита при розыгрыше',
         rarityId: 'rare',
@@ -203,11 +493,11 @@ function createDefaultProfile(accountName = null) {
         uid: 'starter_3',
         id: 'ab-r1',
         name: 'Тень Глубин',
-        cost: 2,
-        atk: 21,
-        hp: 82,
+        cost: 1.5,
+        atk: 24,
+        hp: 84,
         value: 50,
-        ability: 'Мрак: лечит +10 HP при розыгрыше',
+        ability: 'Мрак: лечит +12 HP при розыгрыше',
         rarityId: 'rare',
         rarityLabel: 'Редкая',
         caseId: 'case-abyss',
@@ -305,9 +595,12 @@ let farmSpawnInterval = null;
 let farmEarnedSession = 0;
 let farmHitsSession = 0;
 
-// Состояние ручного боя с NPC
+// Поэтапное состояние боя: 'npc' -> 'cards' -> 'armor' -> 'combat'
 let selectedNpcId = NPC_OPPONENTS[0].id;
+let battleStage = 'npc';
+let armorSkippedForBattle = false;
 let battleSession = null;
+let draggedCardState = null;
 
 function saveState() {
   state.selectedDeckUids = normalizeSelectedDeckUids(state.selectedDeckUids, state.inventory);
@@ -442,10 +735,21 @@ function renderCardHTML(card, options = {}) {
   const isSelected = options.selectedUid && card.uid === options.selectedUid;
   const equippedTag = isArmorEquipped(card.uid) ? ' · НАДЕТО' : '';
   const stats = getBalancedCardStats(card);
-  const statsLine =
-    card.itemType === 'armor'
-      ? `Броня (${ARMOR_SLOTS[card.slot]?.label || 'Слот'})${equippedTag}`
-      : `Эликсир: ${getElixirDisplayLabel(card)} · ATK: ${stats.atk} · HP: ${stats.hp}`;
+  const isArmor = card.itemType === 'armor';
+  const slotLabel = ARMOR_SLOTS[card.slot]?.label || 'Броня';
+
+  const topRightBadge = isArmor
+    ? `<span class="tcg-card__cost-gem">${slotLabel}${equippedTag}</span>`
+    : `<span class="tcg-card__cost-gem">✦ ${getElixirDisplayLabel(card)}</span>`;
+
+  const statsStrip = isArmor
+    ? `<div class="tcg-card__stats-strip"><span class="tcg-stat-chip tcg-stat-chip--armor">${card.ability}</span></div>`
+    : `
+      <div class="tcg-card__stats-strip">
+        <span class="tcg-stat-chip tcg-stat-chip--atk">⚔ ATK ${stats.atk}</span>
+        <span class="tcg-stat-chip tcg-stat-chip--hp">♥ HP ${stats.hp}</span>
+      </div>
+    `;
 
   const actionsHtml = options.hideActions
     ? ''
@@ -461,13 +765,20 @@ function renderCardHTML(card, options = {}) {
     `;
 
   return `
-    <div class="owned-card ${isSelected ? 'is-selected' : ''}" style="--rarity-color: ${rarity.color};">
+    <div class="owned-card tcg-card ${isSelected ? 'is-selected' : ''}" style="--rarity-color: ${rarity.color}; --rarity-glow: ${rarity.glow};">
       <div>
-        <div class="owned-card__rarity">${rarity.label} · ${card.caseName || ''}</div>
-        <div class="owned-card__name">${card.name}</div>
-        <div class="owned-card__price">Цена: ${price} золота</div>
-        <div class="owned-card__stats">${statsLine}</div>
-        <div class="owned-card__ability">${card.ability}</div>
+        <div class="tcg-card__header">
+          <span class="tcg-card__rarity-badge">${rarity.label}</span>
+          ${topRightBadge}
+        </div>
+        <div class="tcg-card__art">
+          ${getCardArtSVG(card)}
+          <span class="tcg-card__type-tag">${isArmor ? 'БРОНЯ' : 'КАРТА'}</span>
+        </div>
+        <div class="tcg-card__title">${card.name}</div>
+        <div class="tcg-card__price">Цена: ${price} золота</div>
+        ${statsStrip}
+        <div class="tcg-card__ability">${card.ability}</div>
       </div>
       ${actionsHtml}
     </div>
@@ -563,16 +874,18 @@ function renderUpgradePanel() {
     if (sourcePreview) sourcePreview.innerHTML = renderCardHTML(selectedCard, { hideActions: true });
     if (targetPreview) {
       targetPreview.innerHTML = `
-        <div class="owned-card" style="--rarity-color: ${nextRarity.color};">
-          <div class="owned-card__rarity">${nextRarity.label}</div>
-          <div class="owned-card__name">Случайный (${nextRarity.label})</div>
-          <div class="owned-card__stats">Шанс: ${chance}% · Цена: ${curRarity.upgradeCost} зол.</div>
+        <div class="owned-card tcg-card" style="--rarity-color: ${nextRarity.color}; --rarity-glow: ${nextRarity.glow};">
+          <div class="tcg-card__header">
+            <span class="tcg-card__rarity-badge">${nextRarity.label}</span>
+          </div>
+          <div class="tcg-card__title">Случайный (${nextRarity.label})</div>
+          <div class="tcg-card__ability">Шанс: ${chance}% · Бесплатно</div>
         </div>
       `;
     }
     setDialVisualChance(chance);
     if (chanceText) chanceText.textContent = `${chance}%`;
-    if (costText) costText.textContent = `${curRarity.upgradeCost} золота`;
+    if (costText) costText.textContent = 'Бесплатно';
     if (runBtn) runBtn.disabled = isUpgrading;
   }
 
@@ -606,12 +919,6 @@ function runUpgradeWithWheel() {
   const curRarity = RARITIES[sourceCard.rarityId];
   if (!curRarity || !curRarity.upgradeTo) return;
 
-  if (state.gold < curRarity.upgradeCost) {
-    showBanner(`Недостаточно золота для апгрейда (нужно ${curRarity.upgradeCost}).`);
-    return;
-  }
-
-  state.gold -= curRarity.upgradeCost;
   state.inventory.splice(idx, 1);
   for (const slotKey of Object.keys(state.equippedArmor || {})) {
     if (state.equippedArmor[slotKey] === sourceCard.uid) {
@@ -648,9 +955,6 @@ function runUpgradeWithWheel() {
 
   const normalizedTarget = ((targetDeg % 360) + 360) % 360;
   const totalRotation = 360 * 6 + normalizedTarget;
-
-  const goldEl = document.getElementById('gold-value');
-  if (goldEl) goldEl.textContent = state.gold;
 
   const duration = 3400;
   const startTime = performance.now();
@@ -778,6 +1082,16 @@ function getEquippedArmorItems() {
 }
 
 function computeArmorBonuses() {
+  if (armorSkippedForBattle) {
+    return {
+      bonusHp: 0,
+      defensePct: 0,
+      shieldStart: 0,
+      parryChance: 0,
+      lifestealPct: 0
+    };
+  }
+
   const equipped = getEquippedArmorItems();
   const totals = {
     bonusHp: 0,
@@ -853,6 +1167,7 @@ function openArmorPickerModal(slotKey) {
   listEl.innerHTML = html;
 
   document.getElementById('unequip-slot-btn')?.addEventListener('click', () => {
+    armorSkippedForBattle = false;
     state.equippedArmor[slotKey] = null;
     saveState();
     modal.classList.remove('is-open');
@@ -861,6 +1176,7 @@ function openArmorPickerModal(slotKey) {
 
   listEl.querySelectorAll('[data-equip-uid]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      armorSkippedForBattle = false;
       state.equippedArmor[slotKey] = btn.dataset.equipUid;
       saveState();
       modal.classList.remove('is-open');
@@ -902,8 +1218,12 @@ function renderArmorLoadout() {
   });
 
   if (summaryEl) {
-    const b = computeArmorBonuses();
-    summaryEl.textContent = `Активные пассивки брони: +${b.bonusHp} HP · Защита -${b.defensePct}% урона · Стартовый щит +${b.shieldStart} · Парирование ${b.parryChance}% · Вампиризм ${b.lifestealPct}%`;
+    if (armorSkippedForBattle) {
+      summaryEl.textContent = 'Броня пропущена для этого боя: активны базовые характеристики без бонусов брони.';
+    } else {
+      const b = computeArmorBonuses();
+      summaryEl.textContent = `Активные пассивки брони: +${b.bonusHp} HP · Защита -${b.defensePct}% урона · Стартовый щит +${b.shieldStart} · Парирование ${b.parryChance}% · Вампиризм ${b.lifestealPct}%`;
+    }
   }
 }
 
@@ -943,6 +1263,7 @@ function toggleCardInDeck(uid) {
 function renderDeckSelector() {
   const listEl = document.getElementById('deck-builder-list');
   const countEl = document.getElementById('deck-selected-count');
+  const toArmorBtn = document.getElementById('step-to-armor-btn');
   if (!listEl) return;
 
   const pool = state.inventory.filter((c) => c.itemType !== 'armor');
@@ -951,6 +1272,9 @@ function renderDeckSelector() {
 
   if (countEl) {
     countEl.textContent = `Выбрано: ${selected.length} / ${MAX_DECK_SIZE} (мин. ${MIN_DECK_SIZE})`;
+  }
+  if (toArmorBtn) {
+    toArmorBtn.disabled = selected.length < MIN_DECK_SIZE;
   }
 
   if (!pool.length) {
@@ -968,18 +1292,25 @@ function renderDeckSelector() {
 
       return `
         <div
-          class="deck-pick-card ${inDeck ? 'is-in-deck' : ''} ${locked || atMax ? 'is-disabled' : ''}"
-          style="--rarity-color: ${rarity.color};"
+          class="owned-card tcg-card deck-pick-card ${inDeck ? 'is-in-deck' : ''} ${locked || atMax ? 'is-disabled' : ''}"
+          style="--rarity-color: ${rarity.color}; --rarity-glow: ${rarity.glow};"
           data-deck-uid="${card.uid}"
         >
           <div>
-            <div class="hand-card-top">
-              <span class="owned-card__rarity">${rarity.label}</span>
-              <span class="elixir-pill">✦ ${getElixirDisplayLabel(card)}</span>
+            <div class="tcg-card__header">
+              <span class="tcg-card__rarity-badge">${rarity.label}</span>
+              <span class="tcg-card__cost-gem">✦ ${getElixirDisplayLabel(card)}</span>
             </div>
-            <div class="owned-card__name">${card.name}</div>
-            <div class="owned-card__stats">ATK: ${stats.atk} · HP: ${stats.hp}</div>
-            <div class="owned-card__ability">${card.ability}</div>
+            <div class="tcg-card__art">
+              ${getCardArtSVG(card)}
+              <span class="tcg-card__type-tag">КАРТА</span>
+            </div>
+            <div class="tcg-card__title">${card.name}</div>
+            <div class="tcg-card__stats-strip">
+              <span class="tcg-stat-chip tcg-stat-chip--atk">⚔ ${stats.atk}</span>
+              <span class="tcg-stat-chip tcg-stat-chip--hp">♥ ${stats.hp}</span>
+            </div>
+            <div class="tcg-card__ability">${card.ability}</div>
           </div>
           <button type="button" class="${inDeck ? 'case-open-btn' : 'secondary-btn'}" ${locked || atMax ? 'disabled' : ''}>
             ${inDeck ? `В колоде (#${deckPos + 1}) · Убрать` : 'Добавить в колоду'}
@@ -997,7 +1328,31 @@ function renderDeckSelector() {
   });
 }
 
-// Бой с NPC: всегда 10 эликсира на каждом ходу, обновление карт даже если выбросил все
+// Поэтапная навигация подготовки к бою: NPC -> Карты -> Броня -> Бой
+function setBattleStage(stageName) {
+  const allowed = ['npc', 'cards', 'armor', 'combat'];
+  if (!allowed.includes(stageName)) return;
+
+  if (battleSession && battleSession.active && stageName !== 'combat') {
+    showBanner('Сначала завершите текущий бой или нажмите «Перезапуск боя».');
+    return;
+  }
+
+  battleStage = stageName;
+  const orderIndex = allowed.indexOf(stageName);
+
+  allowed.forEach((id) => {
+    const panel = document.getElementById(`battle-stage-${id}`);
+    if (panel) panel.classList.toggle('is-active', id === stageName);
+  });
+
+  document.querySelectorAll('[data-step-indicator]').forEach((pill, idx) => {
+    pill.classList.toggle('is-current', pill.dataset.stepIndicator === stageName);
+    pill.classList.toggle('is-done', idx < orderIndex);
+  });
+}
+
+// Боевые анимации, полёт карты при броске и эффекты способностей
 function getSelectedNpc() {
   return NPC_OPPONENTS.find((n) => n.id === selectedNpcId) || NPC_OPPONENTS[0];
 }
@@ -1008,7 +1363,104 @@ function triggerCardAnim(elId, animClass) {
   el.classList.remove('anim-player-lunge', 'anim-npc-lunge', 'anim-hit-shake', 'anim-buff-glow');
   void el.offsetWidth;
   el.classList.add(animClass);
-  setTimeout(() => el.classList.remove(animClass), 540);
+  setTimeout(() => el.classList.remove(animClass), 440);
+}
+
+function spawnFloatingNumber(layerId, text, variantClass = 'sts-float-num--dmg') {
+  const layer = document.getElementById(layerId);
+  if (!layer) return;
+  const el = document.createElement('div');
+  el.className = `sts-float-num ${variantClass}`;
+  el.textContent = text;
+  const jitterX = Math.floor(Math.random() * 28) - 14;
+  el.style.left = `calc(50% + ${jitterX}px)`;
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 820);
+}
+
+function getCardEffectTheme(card) {
+  const abil = (card?.ability || '').toLowerCase();
+  const rarity = RARITIES[card?.rarityId] || RARITIES.rare;
+
+  if (abil.includes('щит')) {
+    return { kind: 'shield', symbol: '🛡', color: '#38bdf8', label: 'БАРЬЕР' };
+  }
+  if (abil.includes('лечит') || abil.includes('+hp')) {
+    return { kind: 'heal', symbol: '✚', color: '#4ade80', label: 'ИСЦЕЛЕНИЕ' };
+  }
+  if (abil.includes('эликсир')) {
+    return { kind: 'elixir', symbol: '✦', color: '#facc15', label: 'ПРИЛИВ' };
+  }
+  if (card?.caseId === 'case-abyss' || abil.includes('мрак') || abil.includes('бездна')) {
+    return { kind: 'abyss', symbol: '⟁', color: '#c084fc', label: 'БЕЗДНА' };
+  }
+  if (card?.caseId === 'case-titans' || abil.includes('урон') || abil.includes('разряд')) {
+    return { kind: 'strike', symbol: '⚡', color: rarity.color || '#f59e0b', label: 'УДАР' };
+  }
+  return { kind: 'strike', symbol: '⚔', color: rarity.color || '#ffd166', label: 'БРОСОК' };
+}
+
+function spawnCardThrowVFX(card, fromRect = null) {
+  const stage = document.querySelector('.sts-arena-stage');
+  if (!stage) return;
+
+  const theme = getCardEffectTheme(card);
+  const stageRect = stage.getBoundingClientRect();
+  const targetFighter =
+    theme.kind === 'shield' || theme.kind === 'heal' || theme.kind === 'elixir'
+      ? document.getElementById('player-combatant-card')
+      : document.getElementById('npc-combatant-card');
+
+  const targetRect = targetFighter?.getBoundingClientRect() || {
+    left: stageRect.left + stageRect.width * 0.72,
+    top: stageRect.top + stageRect.height * 0.45,
+    width: 120,
+    height: 120
+  };
+
+  const startX = fromRect
+    ? fromRect.left + fromRect.width / 2 - stageRect.left
+    : stageRect.width * 0.28;
+  const startY = fromRect
+    ? fromRect.top + fromRect.height / 2 - stageRect.top
+    : stageRect.height * 0.85;
+
+  const endX = targetRect.left + targetRect.width / 2 - stageRect.left;
+  const endY = targetRect.top + targetRect.height / 2 - stageRect.top;
+
+  // Летящая карта при броске
+  const flyingCard = document.createElement('div');
+  flyingCard.className = 'card-throw-projectile';
+  flyingCard.style.setProperty('--vfx-color', theme.color);
+  flyingCard.style.left = `${startX}px`;
+  flyingCard.style.top = `${startY}px`;
+  flyingCard.innerHTML = `
+    <div class="card-throw-projectile__inner">
+      <div class="card-throw-projectile__sym">${theme.symbol}</div>
+      <div class="card-throw-projectile__name">${card.name}</div>
+    </div>
+  `;
+  stage.appendChild(flyingCard);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      flyingCard.style.transform = `translate(${endX - startX}px, ${endY - startY}px) scale(0.72) rotate(14deg)`;
+      flyingCard.style.opacity = '0.15';
+    });
+  });
+
+  // Вспышка стихии в точке попадания / применения
+  setTimeout(() => {
+    flyingCard.remove();
+    const burst = document.createElement('div');
+    burst.className = `card-vfx-burst card-vfx-burst--${theme.kind}`;
+    burst.style.setProperty('--vfx-color', theme.color);
+    burst.style.left = `${endX}px`;
+    burst.style.top = `${endY}px`;
+    burst.innerHTML = `<span class="card-vfx-burst__glyph">${theme.symbol}</span>`;
+    stage.appendChild(burst);
+    setTimeout(() => burst.remove(), 620);
+  }, 240);
 }
 
 function appendBattleLog(text) {
@@ -1067,11 +1519,31 @@ function refillHandForPlayerTurn(session) {
   }
 }
 
+function getNpcIntentPreview(npcState) {
+  const activeCard = npcState.deck[npcState.cardIndex] || npcState.deck[0];
+  let intentDmg = activeCard.atk;
+  if (activeCard.abilityType === 'bonus_hit') {
+    intentDmg += activeCard.bonusDmg;
+  }
+
+  if (activeCard.abilityType === 'shield') {
+    return { icon: '⚔🛡', value: `${intentDmg} / +${activeCard.shieldAmount}`, label: 'Удар + Щит' };
+  }
+  if (activeCard.abilityType === 'heal') {
+    return { icon: '⚔✚', value: `${intentDmg} / +${activeCard.healAmount}`, label: 'Удар + Лечение' };
+  }
+  if (activeCard.abilityType === 'vampirism') {
+    return { icon: '⚔🩸', value: `${intentDmg}`, label: 'Вампиризм' };
+  }
+  return { icon: '⚔', value: `${intentDmg}`, label: 'Атака' };
+}
+
 function renderBattleArenaAndHand() {
   const npc = getSelectedNpc();
   const startBtn = document.getElementById('start-battle-btn');
   const endTurnBtn = document.getElementById('end-turn-btn');
   const summaryEl = document.getElementById('battle-selected-summary');
+  const turnBadge = document.getElementById('sts-turn-badge');
   const handList = document.getElementById('battle-hand-list');
 
   const pName = document.getElementById('player-fighter-name');
@@ -1080,6 +1552,8 @@ function renderBattleArenaAndHand() {
   const pHpText = document.getElementById('player-hp-text');
   const pShieldText = document.getElementById('player-shield-text');
   const pElixirText = document.getElementById('player-elixir-text');
+  const pDeckCounter = document.getElementById('player-deck-counter');
+  const pArt = document.getElementById('player-character-art');
 
   const nRole = document.getElementById('npc-role-tag');
   const nName = document.getElementById('npc-fighter-name');
@@ -1088,64 +1562,83 @@ function renderBattleArenaAndHand() {
   const nHpText = document.getElementById('npc-hp-text');
   const nShieldText = document.getElementById('npc-shield-text');
   const nAtkText = document.getElementById('npc-atk-text');
+  const nIntentIcon = document.getElementById('npc-intent-icon');
+  const nIntentLabel = document.getElementById('npc-intent-label');
+  const nCardTag = document.getElementById('npc-card-tag');
+  const nArt = document.getElementById('npc-character-art');
 
   const deckCount = normalizeSelectedDeckUids(state.selectedDeckUids, state.inventory).length;
+  if (pArt) pArt.innerHTML = getHeroFighterSVG();
+  if (nArt) nArt.innerHTML = getNpcFighterSVG(npc.id);
 
   if (!battleSession) {
     const bonuses = computeArmorBonuses();
-    const previewMaxHp = 150 + bonuses.bonusHp;
+    const previewMaxHp = 160 + bonuses.bonusHp;
     const npcMaxHp = npc.deck.reduce((s, c) => s + c.hp, 0);
     const leadNpc = npc.deck[0];
 
+    if (turnBadge) turnBadge.textContent = 'Подготовка';
     if (pName) pName.textContent = 'Герой Арены';
-    if (pSub) pSub.textContent = `Бой не начат · Колода: ${deckCount}/${MAX_DECK_SIZE} · +${bonuses.bonusHp} HP`;
+    if (pSub) pSub.textContent = `Защита ${bonuses.defensePct}% · Парир. ${bonuses.parryChance}% · Вамп. ${bonuses.lifestealPct}%`;
     if (pBar) pBar.style.width = '100%';
-    if (pHpText) pHpText.textContent = `HP: ${previewMaxHp} / ${previewMaxHp}`;
-    if (pShieldText) pShieldText.textContent = `Щит: ${bonuses.shieldStart}`;
-    if (pElixirText) pElixirText.textContent = `Эликсир: ${MAX_ELIXIR}/${MAX_ELIXIR}`;
+    if (pHpText) pHpText.textContent = `${previewMaxHp} / ${previewMaxHp}`;
+    if (pShieldText) pShieldText.textContent = `🛡 ${bonuses.shieldStart}`;
+    if (pElixirText) pElixirText.textContent = `${MAX_ELIXIR}/${MAX_ELIXIR}`;
+    if (pDeckCounter) pDeckCounter.textContent = `Колода: ${deckCount}/${MAX_DECK_SIZE}`;
 
-    if (nRole) nRole.textContent = `${npc.tierLabel.toUpperCase()} · КАРТА: ${leadNpc.name.toUpperCase()}`;
+    if (nRole) nRole.textContent = npc.tierLabel.toUpperCase();
     if (nName) nName.textContent = npc.name;
     if (nSub) nSub.textContent = leadNpc.abilityText;
     if (nBar) nBar.style.width = '100%';
-    if (nHpText) nHpText.textContent = `HP: ${npcMaxHp} / ${npcMaxHp}`;
-    if (nShieldText) nShieldText.textContent = 'Щит: 0';
-    if (nAtkText) nAtkText.textContent = `ATK: ${leadNpc.atk}`;
+    if (nHpText) nHpText.textContent = `${npcMaxHp} / ${npcMaxHp}`;
+    if (nShieldText) nShieldText.textContent = '🛡 0';
+    if (nAtkText) nAtkText.textContent = `${leadNpc.atk}`;
+    if (nIntentIcon) nIntentIcon.textContent = '⚔';
+    if (nIntentLabel) nIntentLabel.textContent = 'Намерение';
+    if (nCardTag) nCardTag.textContent = leadNpc.name;
 
     if (summaryEl) {
-      summaryEl.textContent = `Колода: ${deckCount} карт · Противник: ${npc.tierLabel} «${npc.name}» · Награда: +${npc.reward} золота`;
+      summaryEl.textContent = `${npc.name} · Награда: +${npc.reward} золота`;
     }
     if (startBtn) startBtn.disabled = deckCount < MIN_DECK_SIZE;
     if (endTurnBtn) endTurnBtn.disabled = true;
     if (handList) {
-      handList.innerHTML = '<p class="section-sub">Выбери от 1 до 5 карт в колоду и нажми «Начать бой».</p>';
+      handList.innerHTML = '<p class="section-sub">Заверши этапы выбора и нажми «Начать бой».</p>';
     }
     return;
   }
 
-  const { player, npcState, turn, phase, hand } = battleSession;
+  const { player, npcState, turn, phase, hand, deck } = battleSession;
   const curElixir = roundElixir(player.elixir);
+  const intent = getNpcIntentPreview(npcState);
 
+  if (turnBadge) {
+    const phaseLabel = !battleSession.active ? 'Бой окончен' : phase === 'player' ? 'Ваш ход · Кидай карты' : 'Ход врага';
+    turnBadge.textContent = `Ход ${turn} · ${phaseLabel}`;
+  }
   if (pName) pName.textContent = 'Герой Арены';
   if (pSub) {
-    const phaseLabel = !battleSession.active ? 'Бой завершён' : phase === 'player' ? 'Ваш ход' : 'Ход NPC';
-    pSub.textContent = `Ход ${turn} · ${phaseLabel} · Защита ${player.defensePct}% · Парир. ${player.parryChance}% · Вамп. ${player.lifestealPct}%`;
+    pSub.textContent = `Защита ${player.defensePct}% · Парир. ${player.parryChance}% · Вамп. ${player.lifestealPct}%`;
   }
   if (pBar) pBar.style.width = `${Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100))}%`;
-  if (pHpText) pHpText.textContent = `HP: ${Math.max(0, Math.round(player.hp))} / ${player.maxHp}`;
-  if (pShieldText) pShieldText.textContent = `Щит: ${Math.round(player.shield)}`;
-  if (pElixirText) pElixirText.textContent = `Эликсир: ${formatElixir(curElixir)}/${MAX_ELIXIR}`;
+  if (pHpText) pHpText.textContent = `${Math.max(0, Math.round(player.hp))} / ${player.maxHp}`;
+  if (pShieldText) pShieldText.textContent = `🛡 ${Math.round(player.shield)}`;
+  if (pElixirText) pElixirText.textContent = `${formatElixir(curElixir)}/${MAX_ELIXIR}`;
+  if (pDeckCounter) pDeckCounter.textContent = `В колоде: ${deck.length}`;
 
-  if (nRole) nRole.textContent = `${npcState.tierLabel.toUpperCase()} · КАРТА: ${npcState.cardName.toUpperCase()}`;
+  if (nRole) nRole.textContent = npcState.tierLabel.toUpperCase();
   if (nName) nName.textContent = npcState.npcName;
   if (nSub) nSub.textContent = npcState.abilityText;
   if (nBar) nBar.style.width = `${Math.max(0, Math.min(100, (npcState.hp / npcState.maxHp) * 100))}%`;
-  if (nHpText) nHpText.textContent = `HP: ${Math.max(0, Math.round(npcState.hp))} / ${npcState.maxHp}`;
-  if (nShieldText) nShieldText.textContent = `Щит: ${Math.round(npcState.shield)}`;
-  if (nAtkText) nAtkText.textContent = `ATK: ${Math.round(npcState.atk)}`;
+  if (nHpText) nHpText.textContent = `${Math.max(0, Math.round(npcState.hp))} / ${npcState.maxHp}`;
+  if (nShieldText) nShieldText.textContent = `🛡 ${Math.round(npcState.shield)}`;
+  if (nAtkText) nAtkText.textContent = intent.value;
+  if (nIntentIcon) nIntentIcon.textContent = intent.icon;
+  if (nIntentLabel) nIntentLabel.textContent = intent.label;
+  if (nCardTag) nCardTag.textContent = npcState.cardName;
 
   if (summaryEl) {
-    summaryEl.textContent = `Ход ${turn} · Эликсир: ${formatElixir(curElixir)}/${MAX_ELIXIR} · Награда за победу: +${npc.reward} золота`;
+    summaryEl.textContent = `Награда: +${npc.reward} золота`;
   }
 
   const canAct = battleSession.active && phase === 'player';
@@ -1154,42 +1647,164 @@ function renderBattleArenaAndHand() {
 
   if (handList) {
     if (!hand.length) {
-      handList.innerHTML = '<p class="section-sub">Карты разыграны. Нажми «Завершить ход», чтобы получить новые карты на следующем ходу.</p>';
+      handList.innerHTML = '<p class="section-sub">Карты кинуты! Нажми «Завершить ход» для добора новой руки.</p>';
     } else {
       handList.innerHTML = hand
         .map((card) => {
           const rarity = RARITIES[card.rarityId] || RARITIES.rare;
           const cardCost = roundElixir(card.cost);
           const enoughElixir = canAct && curElixir >= cardCost;
+          const vfx = getCardEffectTheme(card);
           return `
-            <div class="hand-card" style="--rarity-color: ${rarity.color};">
+            <div
+              class="owned-card tcg-card hand-card ${enoughElixir ? 'is-playable' : 'is-unplayable'}"
+              style="--rarity-color: ${rarity.color}; --rarity-glow: ${rarity.glow};"
+              data-throw-card="${card.battleInstanceId}"
+            >
               <div>
-                <div class="hand-card-top">
-                  <span class="owned-card__rarity">${rarity.label}</span>
+                <div class="tcg-card__header">
+                  <span class="tcg-card__rarity-badge">${rarity.label}</span>
                   <span class="elixir-pill">✦ ${formatElixir(cardCost)}</span>
                 </div>
-                <div class="owned-card__name">${card.name}</div>
-                <div class="owned-card__stats">ATK: ${card.atk} · HP: ${card.hp}</div>
-                <div class="owned-card__ability">${card.ability}</div>
+                <div class="tcg-card__art">
+                  ${getCardArtSVG(card)}
+                </div>
+                <div class="tcg-card__title">${card.name}</div>
+                <div class="tcg-card__stats-strip">
+                  <span class="tcg-stat-chip tcg-stat-chip--atk">⚔ ${card.atk}</span>
+                  <span class="tcg-stat-chip tcg-stat-chip--hp">♥ ${card.hp}</span>
+                </div>
+                <div class="tcg-card__ability">${card.ability}</div>
               </div>
-              <button type="button" class="case-open-btn" data-play-card="${card.battleInstanceId}" ${enoughElixir ? '' : 'disabled'}>
-                Разыграть (${formatElixir(cardCost)} эл.)
-              </button>
+              <div class="card-throw-hint">
+                ${enoughElixir ? `${vfx.symbol} Перетащи на арену` : 'Не хватает ✦'}
+              </div>
             </div>
           `;
         })
         .join('');
 
-      handList.querySelectorAll('[data-play-card]').forEach((btn) => {
-        btn.addEventListener('click', () => playCardFromHand(btn.dataset.playCard));
+      handList.querySelectorAll('[data-throw-card]').forEach((el) => {
+        const instanceId = el.dataset.throwCard;
+        const cardObj = hand.find((c) => c.battleInstanceId === instanceId);
+        if (!cardObj) return;
+        const canPlay = canAct && roundElixir(player.elixir) >= roundElixir(cardObj.cost);
+        if (!canPlay) return;
+
+        el.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault();
+          beginCardDrag(instanceId, el, e.clientX, e.clientY);
+        });
       });
     }
+  }
+}
+
+function getGhostCardEl() {
+  let ghost = document.getElementById('drag-throw-ghost');
+  if (!ghost) {
+    ghost = document.createElement('div');
+    ghost.id = 'drag-throw-ghost';
+    ghost.className = 'drag-throw-ghost';
+    document.body.appendChild(ghost);
+  }
+  return ghost;
+}
+
+function isPointOverArenaDropZone(clientX, clientY, startY) {
+  const stage = document.querySelector('.sts-arena-stage');
+  if (!stage) return false;
+  const rect = stage.getBoundingClientRect();
+  const insideStage =
+    clientX >= rect.left - 24 &&
+    clientX <= rect.right + 24 &&
+    clientY >= rect.top - 30 &&
+    clientY <= rect.bottom + 24;
+  const draggedUpwardEnough = startY - clientY >= 68;
+  return insideStage || draggedUpwardEnough;
+}
+
+function beginCardDrag(battleInstanceId, sourceEl, clientX, clientY) {
+  if (!battleSession || !battleSession.active || battleSession.phase !== 'player') return;
+  const card = battleSession.hand.find((c) => c.battleInstanceId === battleInstanceId);
+  if (!card) return;
+
+  const rarity = RARITIES[card.rarityId] || RARITIES.rare;
+  const vfx = getCardEffectTheme(card);
+  const ghost = getGhostCardEl();
+  ghost.style.setProperty('--rarity-color', rarity.color);
+  ghost.style.setProperty('--rarity-glow', rarity.glow);
+  ghost.innerHTML = `
+    <div class="drag-throw-ghost__badge">${vfx.symbol} ${vfx.label} · ✦ ${formatElixir(card.cost)}</div>
+    <div class="drag-throw-ghost__art">${getCardArtSVG(card)}</div>
+    <div class="drag-throw-ghost__title">${card.name}</div>
+    <div class="drag-throw-ghost__stats">⚔ ${card.atk} · ♥ ${card.hp}</div>
+  `;
+  ghost.style.display = 'block';
+  ghost.style.left = `${clientX}px`;
+  ghost.style.top = `${clientY}px`;
+
+  sourceEl.classList.add('is-dragging-source');
+  const stage = document.querySelector('.sts-arena-stage');
+  stage?.classList.add('is-drop-ready');
+
+  draggedCardState = {
+    battleInstanceId,
+    sourceEl,
+    startX: clientX,
+    startY: clientY,
+    lastX: clientX,
+    lastY: clientY,
+    movedDistance: 0
+  };
+}
+
+function updateCardDrag(clientX, clientY) {
+  if (!draggedCardState) return;
+  const dx = clientX - draggedCardState.lastX;
+  const dy = clientY - draggedCardState.lastY;
+  draggedCardState.movedDistance += Math.hypot(dx, dy);
+  draggedCardState.lastX = clientX;
+  draggedCardState.lastY = clientY;
+
+  const ghost = getGhostCardEl();
+  ghost.style.left = `${clientX}px`;
+  ghost.style.top = `${clientY}px`;
+
+  const overTarget = isPointOverArenaDropZone(clientX, clientY, draggedCardState.startY);
+  ghost.classList.toggle('is-armed', overTarget);
+  document.querySelector('.sts-arena-stage')?.classList.toggle('is-drop-armed', overTarget);
+  document.getElementById('npc-combatant-card')?.classList.toggle('is-target-locked', overTarget);
+}
+
+function finishCardDrag(clientX, clientY) {
+  if (!draggedCardState) return;
+  const { battleInstanceId, sourceEl, startY, movedDistance } = draggedCardState;
+  const ghost = getGhostCardEl();
+  ghost.style.display = 'none';
+  ghost.classList.remove('is-armed');
+
+  sourceEl?.classList.remove('is-dragging-source');
+  const stage = document.querySelector('.sts-arena-stage');
+  stage?.classList.remove('is-drop-ready', 'is-drop-armed');
+  document.getElementById('npc-combatant-card')?.classList.remove('is-target-locked');
+
+  const rect = sourceEl?.getBoundingClientRect() || null;
+  const shouldThrow = isPointOverArenaDropZone(clientX, clientY, startY) || movedDistance >= 55;
+  draggedCardState = null;
+
+  if (shouldThrow) {
+    playCardFromHand(battleInstanceId, rect);
+  } else {
+    showBanner('Потяни карту вверх на арену, чтобы кинуть её в бой.');
   }
 }
 
 function applyDamageToPlayer(player, rawDamage, attackerLabel) {
   if (player.parryChance > 0 && Math.random() * 100 < player.parryChance) {
     triggerCardAnim('player-combatant-card', 'anim-buff-glow');
+    spawnFloatingNumber('player-floating-layer', 'ПАРИР!', 'sts-float-num--shield');
     appendBattleLog(`Парирование! Вы отразили атаку ${attackerLabel} (0 урона).`);
     return 0;
   }
@@ -1204,6 +1819,11 @@ function applyDamageToPlayer(player, rawDamage, attackerLabel) {
   }
   player.hp = Math.max(0, player.hp - dmg);
   triggerCardAnim('player-combatant-card', 'anim-hit-shake');
+  if (dmg > 0) {
+    spawnFloatingNumber('player-floating-layer', `-${dmg}`, 'sts-float-num--dmg');
+  } else if (absorbed > 0) {
+    spawnFloatingNumber('player-floating-layer', `БЛОК ${absorbed}`, 'sts-float-num--shield');
+  }
   appendBattleLog(
     `${attackerLabel} наносит ${dmg} урона по HP (защита брони: ${player.defensePct}%, щит поглотил ${absorbed}).`
   );
@@ -1220,6 +1840,11 @@ function applyDamageToNpc(npcState, rawDamage, attackerLabel) {
   }
   npcState.hp = Math.max(0, npcState.hp - dmg);
   triggerCardAnim('npc-combatant-card', 'anim-hit-shake');
+  if (dmg > 0) {
+    spawnFloatingNumber('npc-floating-layer', `-${dmg}`, 'sts-float-num--dmg');
+  } else if (absorbed > 0) {
+    spawnFloatingNumber('npc-floating-layer', `БЛОК ${absorbed}`, 'sts-float-num--shield');
+  }
   appendBattleLog(`${attackerLabel} бьёт «${npcState.npcName}» на ${dmg} урона по HP (щит врага поглотил ${absorbed}).`);
   return dmg;
 }
@@ -1269,10 +1894,10 @@ function extractBonusDamageFromAbility(abilText) {
   for (const m of matches) {
     total += Number(m[1]) || 0;
   }
-  return Math.min(80, total);
+  return Math.min(70, total);
 }
 
-function playCardFromHand(battleInstanceId) {
+function playCardFromHand(battleInstanceId, sourceRect = null) {
   if (!battleSession || !battleSession.active || battleSession.phase !== 'player') return;
   const idx = battleSession.hand.findIndex((c) => c.battleInstanceId === battleInstanceId);
   if (idx === -1) return;
@@ -1292,9 +1917,10 @@ function playCardFromHand(battleInstanceId) {
   player.elixir = roundElixir(curElixir - cardCost);
   battleSession.hand.splice(idx, 1);
 
+  spawnCardThrowVFX(card, sourceRect);
   triggerCardAnim('player-combatant-card', 'anim-player-lunge');
   appendBattleLog(
-    `Вы разыграли карту «${card.name}» (стоимость ${formatElixir(cardCost)} эликсира, ATK ${card.atk}).`
+    `Вы кинули карту «${card.name}» (стоимость ${formatElixir(cardCost)} эликсира, ATK ${card.atk}).`
   );
 
   const abil = (card.ability || '').toLowerCase();
@@ -1304,17 +1930,18 @@ function playCardFromHand(battleInstanceId) {
 
   if (abil.includes('щит')) {
     const shieldMatch = abil.match(/\+(\d+)\s*щит/);
-    const shieldGain = shieldMatch ? Math.min(90, Number(shieldMatch[1])) : 14;
+    const shieldGain = shieldMatch ? Math.min(80, Number(shieldMatch[1])) : 16;
     player.shield += shieldGain;
     triggerCardAnim('player-combatant-card', 'anim-buff-glow');
+    spawnFloatingNumber('player-floating-layer', `+${shieldGain} ЩИТ`, 'sts-float-num--shield');
     appendBattleLog(`Получено +${shieldGain} щита от карты «${card.name}».`);
   }
 
   const healMatch = abil.match(/лечит\s*\+?(\d+)\s*hp/);
-  let healGain = healMatch ? Math.min(80, Number(healMatch[1])) : 0;
+  let healGain = healMatch ? Math.min(75, Number(healMatch[1])) : 0;
   const extraHealMatch = abil.match(/\+(\d+)\s*hp/);
   if (extraHealMatch && !healMatch) {
-    healGain += Math.min(80, Number(extraHealMatch[1]));
+    healGain += Math.min(75, Number(extraHealMatch[1]));
   }
 
   if (player.lifestealPct > 0 && dealtHpDmg > 0) {
@@ -1327,6 +1954,7 @@ function playCardFromHand(battleInstanceId) {
     const actualHeal = Math.round(player.hp - beforeHp);
     if (actualHeal > 0) {
       triggerCardAnim('player-combatant-card', 'anim-buff-glow');
+      spawnFloatingNumber('player-floating-layer', `+${actualHeal} HP`, 'sts-float-num--heal');
       appendBattleLog(`Восстановлено +${actualHeal} HP.`);
     }
   }
@@ -1336,8 +1964,12 @@ function playCardFromHand(battleInstanceId) {
     const gainedElixir = roundElixir(elixirMatch[1]);
     const beforeEl = roundElixir(player.elixir);
     player.elixir = Math.min(MAX_ELIXIR, roundElixir(player.elixir + gainedElixir));
+    const diffEl = roundElixir(player.elixir - beforeEl);
+    if (diffEl > 0) {
+      spawnFloatingNumber('player-floating-layer', `+${formatElixir(diffEl)} ЭЛ`, 'sts-float-num--elixir');
+    }
     appendBattleLog(
-      `Эликсир: +${formatElixir(player.elixir - beforeEl)} (текущий ${formatElixir(player.elixir)}/${MAX_ELIXIR}).`
+      `Эликсир: +${formatElixir(diffEl)} (текущий ${formatElixir(player.elixir)}/${MAX_ELIXIR}).`
     );
   }
 
@@ -1367,15 +1999,19 @@ function executeNpcTurn() {
     const activeCard = npcState.deck[npcState.cardIndex] || npcState.deck[0];
 
     triggerCardAnim('npc-combatant-card', 'anim-npc-lunge');
-    appendBattleLog(`— Ход ${turn}: ${npcState.npcName} разыгрывает карту «${activeCard.name}» —`);
+    appendBattleLog(`— Ход ${turn}: ${npcState.npcName} атакует картой «${activeCard.name}» —`);
 
     let npcDmg = activeCard.atk;
     if (activeCard.abilityType === 'shield') {
       npcState.shield += activeCard.shieldAmount;
+      spawnFloatingNumber('npc-floating-layer', `+${activeCard.shieldAmount} ЩИТ`, 'sts-float-num--shield');
       appendBattleLog(`${npcState.npcName} получил +${activeCard.shieldAmount} щита.`);
     } else if (activeCard.abilityType === 'heal') {
       const healed = Math.min(npcState.maxHp - npcState.hp, activeCard.healAmount);
       npcState.hp += healed;
+      if (healed > 0) {
+        spawnFloatingNumber('npc-floating-layer', `+${healed} HP`, 'sts-float-num--heal');
+      }
       appendBattleLog(`${npcState.npcName} восстановил +${healed} HP.`);
     } else if (activeCard.abilityType === 'bonus_hit') {
       npcDmg += activeCard.bonusDmg;
@@ -1386,6 +2022,7 @@ function executeNpcTurn() {
     if (activeCard.abilityType === 'vampirism' && dealtToPlayer > 0) {
       const vamp = Math.max(1, Math.round(dealtToPlayer * activeCard.lifesteal));
       npcState.hp = Math.min(npcState.maxHp, npcState.hp + vamp);
+      spawnFloatingNumber('npc-floating-layer', `+${vamp} HP`, 'sts-float-num--heal');
       appendBattleLog(`${npcState.npcName} вытянул +${vamp} HP вампиризмом.`);
     }
 
@@ -1398,25 +2035,29 @@ function executeNpcTurn() {
     refillHandForPlayerTurn(battleSession);
 
     appendBattleLog(
-      `Ход ${battleSession.turn}: эликсир восстановлен до ${MAX_ELIXIR}/${MAX_ELIXIR}, карты в руке обновлены (${battleSession.hand.length} шт.).`
+      `Ход ${battleSession.turn}: эликсир восстановлен до ${MAX_ELIXIR}/${MAX_ELIXIR}, новая рука готова (${battleSession.hand.length} шт.).`
     );
 
     renderBattleArenaAndHand();
-  }, 620);
+  }, 240);
 }
 
-function startManualBattle() {
+function startManualBattle(options = {}) {
+  const { skipArmor = false } = options;
   if (battleSession && battleSession.active) return;
 
   const chosenCount = normalizeSelectedDeckUids(state.selectedDeckUids, state.inventory).length;
   if (chosenCount < MIN_DECK_SIZE) {
     showBanner(`Выберите минимум ${MIN_DECK_SIZE} карту в колоду перед началом боя.`);
+    setBattleStage('cards');
     return;
   }
 
+  armorSkippedForBattle = Boolean(skipArmor);
+
   const npc = getSelectedNpc();
   const bonuses = computeArmorBonuses();
-  const maxHp = 150 + bonuses.bonusHp;
+  const maxHp = 160 + bonuses.bonusHp;
 
   const initialCards = instantiateBattleCardsFromSelection();
   const npcTotalHp = npc.deck.reduce((sum, c) => sum + c.hp, 0);
@@ -1453,10 +2094,11 @@ function startManualBattle() {
   };
 
   refillHandForPlayerTurn(battleSession);
+  setBattleStage('combat');
 
   clearBattleLog();
   appendBattleLog(
-    `Бой начался против ${npc.tierLabel} «${npc.name}»! Награда: +${npc.reward} золота · Эликсир: ${MAX_ELIXIR}/${MAX_ELIXIR} · HP: ${maxHp}.`
+    `Бой начался против ${npc.tierLabel} «${npc.name}»${armorSkippedForBattle ? ' (броня пропущена)' : ''}! Перетащи карту вверх на арену, чтобы кинуть её.`
   );
   triggerCardAnim('player-combatant-card', 'anim-buff-glow');
   triggerCardAnim('npc-combatant-card', 'anim-buff-glow');
@@ -1469,30 +2111,48 @@ function resetManualBattle() {
   battleSession = null;
   hideOutcomeScreen();
   clearBattleLog();
-  appendBattleLog('Бой сброшен. Выберите от 1 до 5 карт в колоду, NPC и броню, затем нажмите «Начать бой».');
+  appendBattleLog('Бой сброшен. Нажмите «Начать бой» или перейдите к поэтапному выбору.');
+  renderDeckSelector();
+  renderArmorLoadout();
+  renderBattleArenaAndHand();
+}
+
+function returnToStepWizard() {
+  if (battleSession && battleSession.active) return;
+  battleSession = null;
+  armorSkippedForBattle = false;
+  hideOutcomeScreen();
+  setBattleStage('npc');
   renderDeckSelector();
   renderArmorLoadout();
   renderBattleArenaAndHand();
 }
 
 function renderBattleSection() {
+  const npc = getSelectedNpc();
   const npcGrid = document.getElementById('npc-tier-grid');
+  const step1Summary = document.getElementById('step1-npc-summary');
   const locked = Boolean(battleSession && battleSession.active);
 
+  if (step1Summary) {
+    step1Summary.textContent = `Выбран NPC: ${npc.tierLabel} «${npc.name}» · Награда: +${npc.reward} золота`;
+  }
+
   if (npcGrid) {
-    npcGrid.innerHTML = NPC_OPPONENTS.map((npc) => {
-      const leadCard = npc.deck[0];
-      const totalHp = npc.deck.reduce((sum, c) => sum + c.hp, 0);
-      const isSelected = npc.id === selectedNpcId;
+    npcGrid.innerHTML = NPC_OPPONENTS.map((item) => {
+      const leadCard = item.deck[0];
+      const totalHp = item.deck.reduce((sum, c) => sum + c.hp, 0);
+      const isSelected = item.id === selectedNpcId;
       return `
-        <div class="npc-card ${isSelected ? 'is-selected' : ''}" data-npc-id="${npc.id}">
+        <div class="npc-card ${isSelected ? 'is-selected' : ''}" data-npc-id="${item.id}">
           <div>
-            <div class="npc-tier-badge">${npc.tierLabel}</div>
-            <div class="npc-name">${npc.name}</div>
-            <div class="npc-meta">Карт в колоде: ${npc.deck.length} · HP: ${totalHp} · Баз. ATK: ${leadCard.atk}</div>
+            <div class="npc-card__portrait">${getNpcFighterSVG(item.id)}</div>
+            <div class="npc-tier-badge">${item.glyph || '◈'} ${item.tierLabel}</div>
+            <div class="npc-name">${item.name}</div>
+            <div class="npc-meta">Карт в колоде: ${item.deck.length} · HP: ${totalHp} · Баз. ATK: ${leadCard.atk}</div>
             <div class="npc-meta" style="margin-top:4px;">Способность: ${leadCard.abilityText}</div>
           </div>
-          <div class="npc-reward">Награда за победу: +${npc.reward} золота</div>
+          <div class="npc-reward">Награда за победу: +${item.reward} золота</div>
         </div>
       `;
     }).join('');
@@ -1506,6 +2166,7 @@ function renderBattleSection() {
     });
   }
 
+  setBattleStage(battleStage);
   renderDeckSelector();
   renderArmorLoadout();
   renderBattleArenaAndHand();
@@ -1546,6 +2207,21 @@ function renderAll() {
   renderBattleSection();
 }
 
+document.addEventListener('pointermove', (e) => {
+  if (!draggedCardState) return;
+  updateCardDrag(e.clientX, e.clientY);
+});
+
+document.addEventListener('pointerup', (e) => {
+  if (!draggedCardState) return;
+  finishCardDrag(e.clientX, e.clientY);
+});
+
+document.addEventListener('pointercancel', (e) => {
+  if (!draggedCardState) return;
+  finishCardDrag(e.clientX || draggedCardState.lastX, e.clientY || draggedCardState.lastY);
+});
+
 document.querySelectorAll('.nav-tab[data-page]').forEach((tab) => {
   tab.addEventListener('click', () => {
     if (isUpgrading || (battleSession && battleSession.active)) return;
@@ -1558,9 +2234,54 @@ document.getElementById('toggle-farm-btn')?.addEventListener('click', () => {
   else startFarming();
 });
 
-document.getElementById('start-battle-btn')?.addEventListener('click', startManualBattle);
+// Кнопки поэтапного выбора: NPC -> Карты -> Броня (или пропуск) -> Бой
+document.getElementById('step-to-cards-btn')?.addEventListener('click', () => {
+  setBattleStage('cards');
+  renderDeckSelector();
+});
+
+document.getElementById('step-back-to-npc-btn')?.addEventListener('click', () => {
+  setBattleStage('npc');
+});
+
+document.getElementById('step-to-armor-btn')?.addEventListener('click', () => {
+  const chosenCount = normalizeSelectedDeckUids(state.selectedDeckUids, state.inventory).length;
+  if (chosenCount < MIN_DECK_SIZE) {
+    showBanner(`Выберите минимум ${MIN_DECK_SIZE} карту в колоду.`);
+    return;
+  }
+  setBattleStage('armor');
+  renderArmorLoadout();
+});
+
+document.getElementById('step-back-to-cards-btn')?.addEventListener('click', () => {
+  setBattleStage('cards');
+  renderDeckSelector();
+});
+
+document.getElementById('skip-armor-btn')?.addEventListener('click', () => {
+  startManualBattle({ skipArmor: true });
+});
+
+document.querySelectorAll('[data-step-indicator]').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    const target = pill.dataset.stepIndicator;
+    if (target === 'combat') {
+      if (battleSession && battleSession.active) {
+        setBattleStage('combat');
+      }
+      return;
+    }
+    setBattleStage(target);
+  });
+});
+
+document.getElementById('start-battle-btn')?.addEventListener('click', () => {
+  startManualBattle({ skipArmor: false });
+});
 document.getElementById('end-turn-btn')?.addEventListener('click', executeNpcTurn);
 document.getElementById('reset-battle-btn')?.addEventListener('click', resetManualBattle);
+document.getElementById('change-loadout-btn')?.addEventListener('click', returnToStepWizard);
 document.getElementById('close-outcome-btn')?.addEventListener('click', hideOutcomeScreen);
 document.getElementById('close-armor-picker-btn')?.addEventListener('click', () => {
   document.getElementById('armor-picker-modal')?.classList.remove('is-open');
@@ -1630,6 +2351,8 @@ authForm?.addEventListener('submit', (e) => {
     state = loadActiveState();
     selectedUpgradeUid = null;
     battleSession = null;
+    armorSkippedForBattle = false;
+    battleStage = 'npc';
     authModal?.classList.remove('is-open');
     renderAll();
     showBanner(`Аккаунт ${email} зарегистрирован! Выдано 500 золота.`);
@@ -1642,6 +2365,8 @@ authForm?.addEventListener('submit', (e) => {
     state = loadActiveState();
     selectedUpgradeUid = null;
     battleSession = null;
+    armorSkippedForBattle = false;
+    battleStage = 'npc';
     authModal?.classList.remove('is-open');
     renderAll();
     showBanner(`Вход выполнен: ${email}.`);
@@ -1655,6 +2380,8 @@ document.getElementById('logout-btn')?.addEventListener('click', () => {
   state = loadActiveState();
   selectedUpgradeUid = null;
   battleSession = null;
+  armorSkippedForBattle = false;
+  battleStage = 'npc';
   renderAll();
   showBanner('Вы вышли из аккаунта.');
 });

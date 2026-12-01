@@ -122,7 +122,6 @@ body {
   box-shadow: 0 0 80px rgba(0, 0, 0, 0.85);
 }
 
-/* Отдельные страницы: видна только активная */
 .page-view {
   display: none;
 }
@@ -215,58 +214,155 @@ h1 {
   margin-top: 16px;
 }
 
-.owned-card {
-  background: linear-gradient(180deg, #161d2b 0%, #10141e 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 2px solid var(--rarity-color, #2d7dff);
-  border-radius: 12px;
-  padding: 16px;
+/* Настоящие коллекционные карты */
+.owned-card.tcg-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 18%, var(--rarity-glow, rgba(45, 125, 255, 0.25)), transparent 65%),
+    linear-gradient(175deg, #1b2234 0%, #0e131e 58%, #090c14 100%);
+  border: 2px solid var(--rarity-color, #2d7dff);
+  border-radius: 15px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 18px var(--rarity-glow, transparent);
+  transition: transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+.owned-card.tcg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.65), 0 0 26px var(--rarity-glow, rgba(245, 185, 66, 0.35));
 }
 
 .owned-card.is-selected {
-  outline: 2px solid #f5b942;
+  outline: 2px solid #ffe07d;
+  box-shadow: 0 0 28px rgba(255, 224, 125, 0.45);
 }
 
-.owned-card__rarity {
-  font-size: 11px;
-  font-weight: 700;
+.tcg-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tcg-card__rarity-badge {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--rarity-color, #2d7dff);
 }
 
-.owned-card__name {
-  font-size: 15px;
+.tcg-card__cost-gem {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  background: linear-gradient(135deg, rgba(76, 201, 240, 0.28), rgba(33, 99, 194, 0.35));
+  border: 1px solid rgba(154, 232, 255, 0.6);
+  color: #b8f2ff;
+  white-space: nowrap;
+}
+
+.tcg-card__art {
+  position: relative;
+  height: 82px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 45%, var(--rarity-glow, rgba(76, 201, 240, 0.22)), rgba(7, 10, 17, 0.92) 78%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.tcg-card__art svg {
+  width: 68px;
+  height: 68px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+}
+
+.tcg-card__type-tag {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(8, 11, 18, 0.82);
+  color: rgba(243, 245, 249, 0.75);
+}
+
+.tcg-card__title {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.tcg-card__price {
+  font-size: 11px;
   font-weight: 700;
+  color: #ffd36e;
   margin-top: 2px;
 }
 
-.owned-card__price {
-  font-size: 12px;
-  font-weight: 700;
-  color: #ffd36e;
-  margin-top: 4px;
+.tcg-card__stats-strip {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
 }
 
-.owned-card__stats {
-  font-size: 12px;
-  color: rgba(243, 245, 249, 0.78);
-  margin-top: 4px;
-}
-
-.owned-card__ability {
+.tcg-stat-chip {
+  flex: 1;
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: 7px;
   font-size: 11px;
-  color: rgba(243, 245, 249, 0.58);
-  line-height: 1.35;
-  margin-top: 4px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tcg-stat-chip--atk {
+  color: #ff99ab;
+  border-color: rgba(255, 107, 122, 0.35);
+}
+
+.tcg-stat-chip--hp {
+  color: #80ffbe;
+  border-color: rgba(128, 255, 190, 0.35);
+}
+
+.tcg-stat-chip--armor {
+  color: #9ae8ff;
+  border-color: rgba(154, 232, 255, 0.35);
+}
+
+.tcg-card__ability {
+  margin-top: 7px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  color: rgba(243, 245, 249, 0.78);
+  line-height: 1.32;
 }
 
 .card-actions {
   display: flex;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .sell-btn {
